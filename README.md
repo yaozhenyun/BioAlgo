@@ -1,6 +1,6 @@
 # BioAlgo
 
-BioAlgo is a research system that writes and evaluates algorithms for copy-number alteration (CNA), tumour subclone discovery and whole-genome duplication (WGD) in spatial transcriptomics. A parent route revises an existing program. A de novo route starts from a fresh design. Each submits executable code to the same evaluation workflow. BioAlgo Studio lets a researcher follow both routes, compare candidates and inspect spatial evidence.
+BioAlgo is a research multi-agent system that writes and evaluates algorithms for copy-number alteration (CNA), tumour subclone discovery and whole-genome duplication (WGD) in spatial transcriptomics. A parent route revises an existing program. A de novo route starts from a fresh design. Each submits executable code to the same evaluation workflow. BioAlgo Studio lets a researcher follow both routes, compare candidates and inspect spatial evidence.
 
 ## Explore the project
 
