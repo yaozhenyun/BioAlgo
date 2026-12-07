@@ -2,6 +2,16 @@
 
 BioAlgo is a research multi-agent system that writes and evaluates algorithms for copy-number alteration (CNA), tumour subclone discovery and whole-genome duplication (WGD) in spatial transcriptomics. A parent route revises an existing program. A de novo route starts from a fresh design. Each submits executable code to the same evaluation workflow. BioAlgo Studio lets a researcher follow both routes, compare candidates and inspect spatial evidence.
 
+## Inside BioAlgo Studio
+
+![BioAlgo Studio research workspace showing the de novo and parent refinement routes side by side](docs/images/studio-overview.png)
+
+Studio shows both routes from a recorded five-round run. Each route tracks its own research, build, review and evaluation stages.
+
+![Studio CNA viewer comparing simulated truth, the round-four candidate, the previous incumbent and CopyKAT across chromosomes](docs/images/cna-comparison.png)
+
+In this development simulation with a supplied normal reference, the round-four candidate recovered the prominent loss near chromosome 8 and the gain near chromosome 18. Across the full scoring domain for this case, its Pearson correlation with the simulated truth was **0.914** and its macro AUC was **0.993**. The viewer also shows the previous incumbent and the fixed CopyKAT baseline.
+
 ## Explore the project
 
 | Component | Where to start |
