@@ -1,0 +1,9 @@
+name: cna_wgd_agent
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements-linux.lock.txt
+      - -e .[test]

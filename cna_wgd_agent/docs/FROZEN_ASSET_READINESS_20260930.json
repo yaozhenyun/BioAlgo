@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "panels": [
+    {
+      "path": "benchmarks/copykat/panels/development-206003/manifest.json",
+      "cases": 20,
+      "seeds": [
+        206003
+      ]
+    },
+    {
+      "path": "benchmarks/copykat/panels/regression-306007/manifest.json",
+      "cases": 20,
+      "seeds": [
+        306007
+      ]
+    },
+    {
+      "path": "benchmarks/copykat/panels/regression-306108/manifest.json",
+      "cases": 20,
+      "seeds": [
+        306108
+      ]
+    }
+  ],
+  "P6_shape": [
+    3712,
+    19755
+  ],
+  "CopyKAT": {
+    "PCC": 0.13067502389243213,
+    "Gain_AUC": 0.6962614432886827,
+    "Loss_AUC": 0.7092643012929253,
+    "Macro_AUC": 0.7027628722908039,
+    "n_entries": 5338,
+    "truth_class_counts": {
+      "-1": 205,
+      "0": 4443,
+      "1": 690
+    }
+  },
+  "historical_runs_reads": 0,
+  "model_requests": 0,
+  "baseline_reruns": 0,
+  "scope": "Full panel receipt/hash verification and retained-input checks; no algorithm execution."
+}

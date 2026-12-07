@@ -1,0 +1,35 @@
+# Provisional engineering execution; substantive scientific study needs review.
+name: first-cycle
+mode: live
+worker_backend: auto
+execution_backend: container
+allow_local_execution: false
+environment_id: candidate-numpy
+# Freeze before model development; evaluate selected NPZ candidates before critic.
+# P6 is the existing capped public input; missing independent truth stays blocked.
+real_benchmark_protocol: configs/real_benchmark_p6.json
+provider:
+  streaming: true
+  socket_timeout_seconds: 120
+  generation_timeout_seconds: 300
+  max_retries: 2
+  retry_http_statuses: [502, 503, 504]
+  retry_stream_disconnects: true
+  reasoning_effort: low
+  max_output_tokens: 4096
+seeds: [137, 281, 419]
+scenarios: [no_cna, cna, wgd, low_depth, mixed, transcriptional]
+methods: [rna, spatial]
+information_tier: rna_coordinates
+budgets:
+  max_active_tasks: 8
+  max_concurrent_workers: 2
+  max_model_requests: null  # User-authorized: no total request-count ceiling; retries remain bounded.
+  max_repair_attempts: 2
+  max_replanning_rounds: 1
+  wall_seconds: 120
+harness:
+  evidence_context: true
+  artifact_completion: true
+  replanning: true
+study_status: provisional_engineering

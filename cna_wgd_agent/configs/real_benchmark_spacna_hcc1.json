@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "image": "sha256:42ef34ba60a8450e33cc490c0f6386db68952affb25074183a017acdc57c793e",
+  "timeout_seconds": 600,
+  "scope": "HRA000437 HCC-1: two anatomical regions from one patient, each scored against its own adjacent bulk WES FACETS rerun on GRCh37. L uses RNA-derived internal normal calibration; T uses the same-patient N RNA section for calibration. Complete in-tissue counts are inputs; scoring averages the requested region's non-calibration spots, with no prediction-derived tumor selection. Non-calibration is not independently verified tumor identity. Primary RNA/DNA comparison uses autosomal gene intervals and 100kb common bins. This is public matched bulk RNA/DNA concordance, not per-spot DNA, independent patient replication, absolute copy, historical WGD or unseen-patient validation. Region results must remain separate; any combined summary is one patient, not two patients. See data/spacna_hcc/pairing.json and the truth QC manifests.",
+  "required_tasks": ["cna_profile", "computational_efficiency"],
+  "datasets": [
+    {
+      "id": "HCC-1L",
+      "observation": "data/spacna_hcc/observations/HCC-1L/manifest.json",
+      "patient_id": "HCC-1",
+      "section_id": "HCC-1L",
+      "identity": "data/spacna_hcc/identities/HCC-1L.identity.json",
+      "partition": "development",
+      "evaluations": [
+        {"task": "cna_profile", "truth": "data/spacna_hcc/truth/HCC-1L.truth.json", "parameters": {"bin_size": 100000}},
+        {"task": "computational_efficiency"}
+      ]
+    },
+    {
+      "id": "HCC-1T",
+      "observation": "data/spacna_hcc/observations/HCC-1T/manifest.json",
+      "patient_id": "HCC-1",
+      "section_id": "HCC-1T",
+      "identity": "data/spacna_hcc/identities/HCC-1T.identity.json",
+      "partition": "development",
+      "evaluations": [
+        {"task": "cna_profile", "truth": "data/spacna_hcc/truth/HCC-1T.truth.json", "parameters": {"bin_size": 100000}},
+        {"task": "computational_efficiency"}
+      ]
+    }
+  ]
+}

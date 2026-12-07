@@ -1,0 +1,273 @@
+{
+  "scope": "Different prior generated source on the same development protocol. One evaluator-side intervention to the scale of the complexity penalty. No qualification evidence.",
+  "generated_source": "b597872dc89354fdf37d5297322f80d2b84842bdfd78999c01f46ed689351869",
+  "intervention_source": "6d67ab8605b4df3d8cd07dfd413eb66ba90420649eadc4c724a58b4488ca3cc7",
+  "receipt_sha256": "f085409d8a0307ec19fd981e7a4517a4407283a4fe5fbb0b6d7603158f27e728",
+  "summary": {
+    "supplied": {
+      "unchanged/proposed": {
+        "cases": 24,
+        "matched": 0,
+        "groups": 24,
+        "called": 24,
+        "truth": 72
+      },
+      "unchanged/confirmed": {
+        "cases": 24,
+        "matched": 0,
+        "groups": 20,
+        "called": 20,
+        "truth": 72
+      },
+      "unchanged/final": {
+        "cases": 24,
+        "matched": 0,
+        "groups": 20,
+        "called": 20,
+        "truth": 72
+      },
+      "scaled/proposed": {
+        "cases": 24,
+        "matched": 58,
+        "groups": 169,
+        "called": 24,
+        "truth": 72
+      },
+      "scaled/confirmed": {
+        "cases": 24,
+        "matched": 19,
+        "groups": 30,
+        "called": 23,
+        "truth": 72
+      },
+      "scaled/final": {
+        "cases": 24,
+        "matched": 7,
+        "groups": 30,
+        "called": 23,
+        "truth": 72
+      }
+    },
+    "inferred": {
+      "unchanged/proposed": {
+        "cases": 24,
+        "matched": 0,
+        "groups": 24,
+        "called": 24,
+        "truth": 72
+      },
+      "unchanged/confirmed": {
+        "cases": 24,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 72
+      },
+      "unchanged/final": {
+        "cases": 24,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 72
+      },
+      "scaled/proposed": {
+        "cases": 24,
+        "matched": 71,
+        "groups": 168,
+        "called": 24,
+        "truth": 72
+      },
+      "scaled/confirmed": {
+        "cases": 24,
+        "matched": 8,
+        "groups": 23,
+        "called": 11,
+        "truth": 72
+      },
+      "scaled/final": {
+        "cases": 24,
+        "matched": 3,
+        "groups": 23,
+        "called": 11,
+        "truth": 72
+      }
+    },
+    "no_cna_supplied": {
+      "unchanged/proposed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 6,
+        "called": 6,
+        "truth": 0
+      },
+      "unchanged/confirmed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 0
+      },
+      "unchanged/final": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 0
+      },
+      "scaled/proposed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 42,
+        "called": 6,
+        "truth": 0
+      },
+      "scaled/confirmed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 0
+      },
+      "scaled/final": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 0
+      }
+    },
+    "transcriptional_supplied": {
+      "unchanged/proposed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 6,
+        "called": 6,
+        "truth": 0
+      },
+      "unchanged/confirmed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 4,
+        "called": 4,
+        "truth": 0
+      },
+      "unchanged/final": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 4,
+        "called": 4,
+        "truth": 0
+      },
+      "scaled/proposed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 44,
+        "called": 6,
+        "truth": 0
+      },
+      "scaled/confirmed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 6,
+        "called": 6,
+        "truth": 0
+      },
+      "scaled/final": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 6,
+        "called": 6,
+        "truth": 0
+      }
+    },
+    "no_cna_inferred": {
+      "unchanged/proposed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 6,
+        "called": 6,
+        "truth": 0
+      },
+      "unchanged/confirmed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 0
+      },
+      "unchanged/final": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 0
+      },
+      "scaled/proposed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 42,
+        "called": 6,
+        "truth": 0
+      },
+      "scaled/confirmed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 0
+      },
+      "scaled/final": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 0
+      }
+    },
+    "transcriptional_inferred": {
+      "unchanged/proposed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 6,
+        "called": 6,
+        "truth": 0
+      },
+      "unchanged/confirmed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 0
+      },
+      "unchanged/final": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 0
+      },
+      "scaled/proposed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 43,
+        "called": 6,
+        "truth": 0
+      },
+      "scaled/confirmed": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 0
+      },
+      "scaled/final": {
+        "cases": 6,
+        "matched": 0,
+        "groups": 0,
+        "called": 0,
+        "truth": 0
+      }
+    }
+  },
+  "interpretation": "Several full memberships can be scientifically informative before model selection, and many redundant small groups can give high recall with few correct predictions per proposed group. Check loss units. Measure admission, grouping, confirmation and final reassignment separately, keeping RNA-only confounding in view. Do not put this historical experiment or any evaluator implementation into your classifier."
+}

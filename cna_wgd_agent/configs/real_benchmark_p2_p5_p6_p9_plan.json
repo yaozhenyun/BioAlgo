@@ -1,0 +1,111 @@
+{
+  "aggregation": "equal_section_mean_on_frozen_common_bins_v1",
+  "required_patients": [
+    "P2",
+    "P5",
+    "P6",
+    "P9"
+  ],
+  "protocol": "configs/real_benchmark_p2_p5_p6_p9_inputs.json",
+  "scope": "Four public development patients, equal section profiles then equal patient weighting. P2/P5/P9 FACETS remain provisional. All CopyKAT-retained tissue fixed before candidate evaluation. No prediction-derived tumor filtering, unseen-patient, spot DNA, absolute-copy or WGD truth claim.",
+  "patients": [
+    {
+      "id": "P2",
+      "scientific_status": "provisional_low_purity_not_accepted_ground_truth",
+      "formal_ground_truth_accepted": false,
+      "scope": "Exploratory patient-level bulk RNA/DNA concordance with provisional FACETS. Equal mean of three section profiles on common baseline bins; all CopyKAT-retained tissue spots. Low purity 0.2755, many TCN=0 segments, no independently annotated tumor region or spot DNA."
+    },
+    {
+      "id": "P5",
+      "scientific_status": "provisional_not_accepted_ground_truth",
+      "formal_ground_truth_accepted": false,
+      "scope": "Exploratory patient-level bulk FACETS concordance, all retained tissue and three equally weighted sections; fit uncertainty retained, not independent validation or spot/absolute-copy/WGD truth."
+    },
+    {
+      "id": "P6",
+      "scientific_status": "public_matched_bulk_total_copy_reference",
+      "formal_ground_truth_accepted": true,
+      "scope": "Public patient-level matched bulk DNA concordance on the unchanged historical P6 CopyKAT domain; not spot DNA, absolute copy or WGD truth."
+    },
+    {
+      "id": "P9",
+      "scientific_status": "provisional_not_accepted_ground_truth",
+      "formal_ground_truth_accepted": false,
+      "scope": "Exploratory patient-level bulk FACETS concordance, all retained tissue and three equally weighted sections; fit uncertainty retained, not independent validation or spot/absolute-copy/WGD truth."
+    }
+  ],
+  "sections": [
+    {
+      "id": "P2_ST_rep1",
+      "patient_id": "P2",
+      "observation": "data/st_cnabench/observations/P2_ST_rep1_full/manifest.json",
+      "domain": "baselines/copykat/p2_p6-v1/sections/P2_ST_rep1/domain/manifest.json"
+    },
+    {
+      "id": "P2_ST_rep2",
+      "patient_id": "P2",
+      "observation": "data/st_cnabench/observations/P2_ST_rep2_full/manifest.json",
+      "domain": "baselines/copykat/p2_p6-v1/sections/P2_ST_rep2/domain/manifest.json"
+    },
+    {
+      "id": "P2_ST_rep3",
+      "patient_id": "P2",
+      "observation": "data/st_cnabench/observations/P2_ST_rep3_full/manifest.json",
+      "domain": "baselines/copykat/p2_p6-v1/sections/P2_ST_rep3/domain/manifest.json"
+    },
+    {
+      "id": "P5_ST_rep1",
+      "patient_id": "P5",
+      "observation": "data/st_cnabench/observations/P5_ST_rep1_full/manifest.json",
+      "truth": "data/st_cnabench/truth/P5_facets/P5_ST_rep1_full.truth.json",
+      "source_run": "runs/copykat-p5-20261008-a1/rep1",
+      "scope": "Exploratory patient-level bulk FACETS concordance, all retained tissue and three equally weighted sections; fit uncertainty retained, not independent validation or spot/absolute-copy/WGD truth."
+    },
+    {
+      "id": "P5_ST_rep2",
+      "patient_id": "P5",
+      "observation": "data/st_cnabench/observations/P5_ST_rep2_full/manifest.json",
+      "truth": "data/st_cnabench/truth/P5_facets/P5_ST_rep2_full.truth.json",
+      "source_run": "runs/copykat-p5-20261008-a1/rep2",
+      "scope": "Exploratory patient-level bulk FACETS concordance, all retained tissue and three equally weighted sections; fit uncertainty retained, not independent validation or spot/absolute-copy/WGD truth."
+    },
+    {
+      "id": "P5_ST_rep3",
+      "patient_id": "P5",
+      "observation": "data/st_cnabench/observations/P5_ST_rep3_full/manifest.json",
+      "truth": "data/st_cnabench/truth/P5_facets/P5_ST_rep3_full.truth.json",
+      "source_run": "runs/copykat-p5-20261008-a1/rep3",
+      "scope": "Exploratory patient-level bulk FACETS concordance, all retained tissue and three equally weighted sections; fit uncertainty retained, not independent validation or spot/absolute-copy/WGD truth."
+    },
+    {
+      "id": "P6_vis_rep1",
+      "patient_id": "P6",
+      "observation": "data/st_cnabench/observations/P6_vis_rep1_full/manifest.json",
+      "domain": "baselines/copykat/p6/domain/manifest.json"
+    },
+    {
+      "id": "P9_ST_rep1",
+      "patient_id": "P9",
+      "observation": "data/st_cnabench/observations/P9_ST_rep1_full/manifest.json",
+      "truth": "data/st_cnabench/truth/P9_facets/P9_ST_rep1_full.truth.json",
+      "source_run": "runs/copykat-p9-20261008-a1/rep1",
+      "scope": "Exploratory patient-level bulk FACETS concordance, all retained tissue and three equally weighted sections; fit uncertainty retained, not independent validation or spot/absolute-copy/WGD truth."
+    },
+    {
+      "id": "P9_ST_rep2",
+      "patient_id": "P9",
+      "observation": "data/st_cnabench/observations/P9_ST_rep2_full/manifest.json",
+      "truth": "data/st_cnabench/truth/P9_facets/P9_ST_rep2_full.truth.json",
+      "source_run": "runs/copykat-p9-20261008-a1/rep2",
+      "scope": "Exploratory patient-level bulk FACETS concordance, all retained tissue and three equally weighted sections; fit uncertainty retained, not independent validation or spot/absolute-copy/WGD truth."
+    },
+    {
+      "id": "P9_ST_rep3",
+      "patient_id": "P9",
+      "observation": "data/st_cnabench/observations/P9_ST_rep3_full/manifest.json",
+      "truth": "data/st_cnabench/truth/P9_facets/P9_ST_rep3_full.truth.json",
+      "source_run": "runs/copykat-p9-20261008-a1/rep3",
+      "scope": "Exploratory patient-level bulk FACETS concordance, all retained tissue and three equally weighted sections; fit uncertainty retained, not independent validation or spot/absolute-copy/WGD truth."
+    }
+  ]
+}

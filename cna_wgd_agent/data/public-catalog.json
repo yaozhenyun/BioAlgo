@@ -1,0 +1,110 @@
+[
+  {
+    "id": "P6_vis_rep1",
+    "cohort": "cSCC",
+    "accession": "GSE144240",
+    "platform": "Visium",
+    "availability": "public_processed_demo",
+    "eligible_tasks": [
+      "E1 aggregate exploratory"
+    ],
+    "reference_derivation": "marker and SPACET consensus; calibration only",
+    "matching_resolution": "patient bulk WES; not per-spot truth",
+    "genome_build": "GRCh38",
+    "wgd_truth_available": false
+  },
+  {
+    "id": "slide_pair",
+    "cohort": "Human colorectal cancer (CRC)",
+    "accession": "PRJNA768453",
+    "platform": "Slide-DNA-seq and Slide-seq v2",
+    "availability": "public accession lead; processed pairing unverified",
+    "eligible_tasks": [
+      "E3 conditional"
+    ],
+    "matching_resolution": "registered adjacent serial spatial pair; correspondence and uncertainty must be inspected",
+    "wgd_truth_available": false
+  },
+  {
+    "id": "slide_mouse_auxiliary",
+    "cohort": "Auxiliary mouse liver metastasis",
+    "accession": "PRJNA768453",
+    "platform": "Slide-DNA-seq and Slide-seq v2",
+    "availability": "study accession lead; exact sample identifiers uninspected",
+    "eligible_tasks": [
+      "E3 clone-profile exploratory conditional"
+    ],
+    "matching_resolution": "unregistered adjacent serial pair; clone-profile comparison only, no transferred spot labels",
+    "wgd_truth_available": false
+  },
+  {
+    "id": "prostate_multisection",
+    "cohort": "PRAD",
+    "accession": "EGAS00001006124",
+    "platform": "Visium",
+    "availability": "controlled EGA request",
+    "eligible_tasks": [
+      "E4 conditional"
+    ],
+    "matching_resolution": "multi-section with pathology grading as soft reference, not evolutionary tree truth",
+    "wgd_truth_available": false
+  },
+  {
+    "id": "hcc",
+    "cohort": "HCC",
+    "accession": "HRA000437",
+    "platform": "Visium",
+    "availability": "controlled NGDC request",
+    "eligible_tasks": [
+      "E1 aggregate conditional",
+      "E2 pathology conditional"
+    ],
+    "matching_resolution": "bulk WES except patient HCC-5; pathology annotation from original study",
+    "wgd_truth_available": false
+  },
+  {
+    "id": "ccrcc",
+    "cohort": "ccRCC",
+    "accession": "EGAD00001008781",
+    "platform": "Visium",
+    "availability": "controlled Sanger EGA request",
+    "eligible_tasks": [
+      "E1 aggregate conditional"
+    ],
+    "reference_derivation": "marker and SPACET consensus; calibration only",
+    "matching_resolution": "LCM bulk WES",
+    "wgd_truth_available": false
+  },
+  {
+    "id": "ov",
+    "cohort": "OV",
+    "accession": "GSE288483",
+    "platform": "Visium FFPE",
+    "availability": "ST public; WES original authors approved request",
+    "eligible_tasks": [
+      "E1 aggregate conditional"
+    ],
+    "reference_derivation": "marker and SPACET consensus; calibration only",
+    "matching_resolution": "bulk WES; FFPE excluded from allele-assisted benchmark",
+    "wgd_truth_available": false
+  },
+  {
+    "id": "high_resolution_panel",
+    "cohort": "exploratory colon adenocarcinoma panel",
+    "accession": "HRA011129",
+    "platform": "CosMx 6K, Xenium 5K, Visium HD FFPE, Stereo-seq v1.3",
+    "availability": "public processed SPATCH data; raw archive acquisition separate",
+    "eligible_tasks": [
+      "applicability descriptive"
+    ],
+    "matching_resolution": "patient-matched scRNA-derived CNA proxy; no matched DNA",
+    "wgd_truth_available": false
+  },
+  {
+    "id": "cscc_st_array",
+    "cohort": "cSCC ST-array sections",
+    "accession": "GSE144240",
+    "availability": "public_processed",
+    "wgd_truth_available": false
+  }
+]

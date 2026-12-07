@@ -1,0 +1,71 @@
+# New generated candidates use compact genomic bins; historical seeds retain their declared contract.
+output_resolution: bin
+genes_per_bin: 25
+name: autonomous-copykat-four-patient-multimodal
+mode: copykat_autonomous
+# New campaigns use the larger volume; immutable inputs and old runs stay in place.
+campaign_output_root: /mnt/c/bioalgo_runs/cna_wgd_agent
+campaign_version: copykat-four-patient-multimodal-3
+execution_backend: container
+allow_local_execution: false
+# Immutable inputs are independent of historical runs; see docs/PROJECT_LAYOUT.md.
+development_panel: benchmarks/copykat/panels/development-206003/manifest.json
+regression_panels:
+  - benchmarks/copykat/panels/regression-306007/manifest.json
+  - benchmarks/copykat/panels/regression-306108/manifest.json
+lessons_file: docs/COPYKAT_CAMPAIGN_LESSONS_20260927_A3.md
+qualification_seed: 2026100801
+real_suite: configs/real_benchmark_p2_p5_p6_p9_suite.json
+real_protocol: configs/real_benchmark_p2_p5_p6_p9_inputs.json
+profile: data/simulation_reference_kidney/profile-v2
+research_package: sources/research/copykat-20260927-a9/manifest.json
+# Start fresh research for new campaigns. Historical synthesis manifests stay immutable;
+# explicit reuse remains available only with exactly matching inputs and work limits.
+candidate_image: sha256:42ef34ba60a8450e33cc490c0f6386db68952affb25074183a017acdc57c793e
+candidate_timeout_seconds: 600
+# Keep the local memory ceiling conservative; change these explicitly before a
+# future server run. Execution remains serial with one candidate container.
+candidate_execution_limits: {memory_limit: 6g, cpu_limit: 2}
+maximum_dense_entries: 80000000
+max_rounds: 5
+resolved_search_merit_version: shared-patients-and-capabilities-once-v3
+model_submission_attempts: 2
+review_repair_attempts: 1
+proposal_revision_attempts: 1
+consecutive_generation_failure_limit: 2
+# Hard handoff capacity; complete frozen lessons further reduce this at runtime.
+# The researcher still drafts toward 8000 characters with margin below the actual limit.
+# This work limit is separate from all scientific acceptance criteria.
+research_synthesis_character_limit: 14000
+# Ten real sections x two image arms, plus 60 supplied + 60 inferred-reference
+# worlds per measured candidate. Five rounds remain the hard campaign cap.
+round_timeout_seconds: 21600
+seed_timeout_seconds: 21600
+qualification_timeout_seconds: 43200
+role_budgets:
+  # Preserve a bounded submission/correction reserve after transient stream failures.
+  researcher: {max_requests: 12, timeout_seconds: 600}
+  literature_researcher: {max_requests: 16, timeout_seconds: 600}
+  idea_generator: {max_requests: 16, timeout_seconds: 600}
+  experiment_manager: {max_requests: 16, timeout_seconds: 300}
+  developer: {max_requests: 48, timeout_seconds: 900}
+  code_reviewer: {max_requests: 24, timeout_seconds: 600}
+  performance_analyst: {max_requests: 24, timeout_seconds: 600}
+  visualization_agent: {max_requests: 8, timeout_seconds: 180}
+provider:
+  socket_timeout_seconds: 120
+  generation_timeout_seconds: 600
+  max_retries: 1
+  reasoning_effort: low
+  max_output_tokens: 16384
+# Starting candidate, not the comparator. Carry forward the exact model original
+# with highest existing v3 merit among engineering-correct measured candidates
+# after terminal four-patient a4. It remains unqualified and is evaluated afresh;
+# the reference-free, real-patient and image requirements all remain unchanged.
+seed_candidate:
+  id: prior-20261009-a4-round-003-unqualified
+  code_artifact: algorithms/seeds/20261009-a4-round003/candidate.py
+  code_sha256: 41a764cfef97ed82451908a536716fb846d874b7b7b1cb6442ef79be0f6132ba
+  origin: runtime_api_generated
+  io_contract: npz_multimodal_v2
+  arguments: []

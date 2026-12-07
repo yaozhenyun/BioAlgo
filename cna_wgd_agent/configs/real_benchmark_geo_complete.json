@@ -1,0 +1,1504 @@
+{
+  "schema_version": "1.0",
+  "image": "sha256:42ef34ba60a8450e33cc490c0f6386db68952affb25074183a017acdc57c793e",
+  "timeout_seconds": 600,
+  "scope": "All 20 prepared public GEO sections with original selection; source-verified patient identities. Public evaluation, not unseen validation. No independent DNA accuracy until matched truth is acquired.",
+  "required_tasks": [
+    "clonal_evolution",
+    "cn_loh",
+    "cna_profile",
+    "cna_resolution",
+    "computational_efficiency",
+    "normal_diploid_rmse",
+    "published_cn_loh",
+    "published_dna_correlation",
+    "rna_proxy_profile",
+    "segmentation_accuracy",
+    "subclone_detection_in_slice",
+    "subclone_detection_organ",
+    "subclone_genomic_profile",
+    "tumor_normal"
+  ],
+  "datasets": [
+    {
+      "id": "GSM4284316_P2_ST_rep1",
+      "observation": "data/st_cnabench/observations/GSE144240/GSM4284316_P2_ST_rep1/manifest.json",
+      "patient_id": "GSE144240:P2",
+      "section_id": "GSM4284316_P2_ST_rep1",
+      "identity": "data/st_cnabench/identities/GEO/GSM4284316_P2_ST_rep1.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM4284317_P2_ST_rep2",
+      "observation": "data/st_cnabench/observations/GSE144240/GSM4284317_P2_ST_rep2/manifest.json",
+      "patient_id": "GSE144240:P2",
+      "section_id": "GSM4284317_P2_ST_rep2",
+      "identity": "data/st_cnabench/identities/GEO/GSM4284317_P2_ST_rep2.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM4284318_P2_ST_rep3",
+      "observation": "data/st_cnabench/observations/GSE144240/GSM4284318_P2_ST_rep3/manifest.json",
+      "patient_id": "GSE144240:P2",
+      "section_id": "GSM4284318_P2_ST_rep3",
+      "identity": "data/st_cnabench/identities/GEO/GSM4284318_P2_ST_rep3.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM4284319_P5_ST_rep1",
+      "observation": "data/st_cnabench/observations/GSE144240/GSM4284319_P5_ST_rep1/manifest.json",
+      "patient_id": "GSE144240:P5",
+      "section_id": "GSM4284319_P5_ST_rep1",
+      "identity": "data/st_cnabench/identities/GEO/GSM4284319_P5_ST_rep1.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM4284320_P5_ST_rep2",
+      "observation": "data/st_cnabench/observations/GSE144240/GSM4284320_P5_ST_rep2/manifest.json",
+      "patient_id": "GSE144240:P5",
+      "section_id": "GSM4284320_P5_ST_rep2",
+      "identity": "data/st_cnabench/identities/GEO/GSM4284320_P5_ST_rep2.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM4284321_P5_ST_rep3",
+      "observation": "data/st_cnabench/observations/GSE144240/GSM4284321_P5_ST_rep3/manifest.json",
+      "patient_id": "GSE144240:P5",
+      "section_id": "GSM4284321_P5_ST_rep3",
+      "identity": "data/st_cnabench/identities/GEO/GSM4284321_P5_ST_rep3.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM4284322_P9_ST_rep1",
+      "observation": "data/st_cnabench/observations/GSE144240/GSM4284322_P9_ST_rep1/manifest.json",
+      "patient_id": "GSE144240:P9",
+      "section_id": "GSM4284322_P9_ST_rep1",
+      "identity": "data/st_cnabench/identities/GEO/GSM4284322_P9_ST_rep1.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM4284323_P9_ST_rep2",
+      "observation": "data/st_cnabench/observations/GSE144240/GSM4284323_P9_ST_rep2/manifest.json",
+      "patient_id": "GSE144240:P9",
+      "section_id": "GSM4284323_P9_ST_rep2",
+      "identity": "data/st_cnabench/identities/GEO/GSM4284323_P9_ST_rep2.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM4284324_P9_ST_rep3",
+      "observation": "data/st_cnabench/observations/GSE144240/GSM4284324_P9_ST_rep3/manifest.json",
+      "patient_id": "GSE144240:P9",
+      "section_id": "GSM4284324_P9_ST_rep3",
+      "identity": "data/st_cnabench/identities/GEO/GSM4284324_P9_ST_rep3.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM4284325_P10_ST_rep1",
+      "observation": "data/st_cnabench/observations/GSE144240/GSM4284325_P10_ST_rep1/manifest.json",
+      "patient_id": "GSE144240:P10",
+      "section_id": "GSM4284325_P10_ST_rep1",
+      "identity": "data/st_cnabench/identities/GEO/GSM4284325_P10_ST_rep1.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM4284326_P10_ST_rep2",
+      "observation": "data/st_cnabench/observations/GSE144240/GSM4284326_P10_ST_rep2/manifest.json",
+      "patient_id": "GSE144240:P10",
+      "section_id": "GSM4284326_P10_ST_rep2",
+      "identity": "data/st_cnabench/identities/GEO/GSM4284326_P10_ST_rep2.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM4284327_P10_ST_rep3",
+      "observation": "data/st_cnabench/observations/GSE144240/GSM4284327_P10_ST_rep3/manifest.json",
+      "patient_id": "GSE144240:P10",
+      "section_id": "GSM4284327_P10_ST_rep3",
+      "identity": "data/st_cnabench/identities/GEO/GSM4284327_P10_ST_rep3.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM8768679_Pt1-1",
+      "observation": "data/st_cnabench/observations/GSE288483/GSM8768679_Pt1-1/manifest.json",
+      "patient_id": "GSE288483:Patient1",
+      "section_id": "GSM8768679_Pt1-1",
+      "identity": "data/st_cnabench/identities/GEO/GSM8768679_Pt1-1.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM8768680_Pt1-2",
+      "observation": "data/st_cnabench/observations/GSE288483/GSM8768680_Pt1-2/manifest.json",
+      "patient_id": "GSE288483:Patient2",
+      "section_id": "GSM8768680_Pt1-2",
+      "identity": "data/st_cnabench/identities/GEO/GSM8768680_Pt1-2.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM8768681_Pt1-3",
+      "observation": "data/st_cnabench/observations/GSE288483/GSM8768681_Pt1-3/manifest.json",
+      "patient_id": "GSE288483:Patient3",
+      "section_id": "GSM8768681_Pt1-3",
+      "identity": "data/st_cnabench/identities/GEO/GSM8768681_Pt1-3.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM8768682_Pt1-4",
+      "observation": "data/st_cnabench/observations/GSE288483/GSM8768682_Pt1-4/manifest.json",
+      "patient_id": "GSE288483:Patient4",
+      "section_id": "GSM8768682_Pt1-4",
+      "identity": "data/st_cnabench/identities/GEO/GSM8768682_Pt1-4.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM8768683_Pt2-1",
+      "observation": "data/st_cnabench/observations/GSE288483/GSM8768683_Pt2-1/manifest.json",
+      "patient_id": "GSE288483:Patient5",
+      "section_id": "GSM8768683_Pt2-1",
+      "identity": "data/st_cnabench/identities/GEO/GSM8768683_Pt2-1.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM8768684_Pt2-2",
+      "observation": "data/st_cnabench/observations/GSE288483/GSM8768684_Pt2-2/manifest.json",
+      "patient_id": "GSE288483:Patient6",
+      "section_id": "GSM8768684_Pt2-2",
+      "identity": "data/st_cnabench/identities/GEO/GSM8768684_Pt2-2.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM8768685_Pt2-3",
+      "observation": "data/st_cnabench/observations/GSE288483/GSM8768685_Pt2-3/manifest.json",
+      "patient_id": "GSE288483:Patient7",
+      "section_id": "GSM8768685_Pt2-3",
+      "identity": "data/st_cnabench/identities/GEO/GSM8768685_Pt2-3.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    },
+    {
+      "id": "GSM8768686_Pt2-4",
+      "observation": "data/st_cnabench/observations/GSE288483/GSM8768686_Pt2-4/manifest.json",
+      "patient_id": "GSE288483:Patient8",
+      "section_id": "GSM8768686_Pt2-4",
+      "identity": "data/st_cnabench/identities/GEO/GSM8768686_Pt2-4.json",
+      "partition": "evaluation",
+      "evaluations": [
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Prepared RNA-count inputs have no allele-specific evidence; no matched CN-LOH truth acquired."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This application is section-level; organ evaluation requires a jointly processed multi-section input and matched clone definitions."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No matched independent reference for this prepared GEO section. Other-patient DNA, marker-derived labels and unrelated RNA consensus cannot substitute."
+        }
+      ]
+    }
+  ]
+}

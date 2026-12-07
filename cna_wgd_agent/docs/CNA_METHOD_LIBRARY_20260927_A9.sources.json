@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only primary-source cache, not executable dependencies or a reproduced method",
+  "library_sha256": "090d274cf5a41e6d400e800fef0cbcfdccadd0fea97239a214599274650c3f78",
+  "sources": [
+    {
+      "path": "sources/cache/xclone-00147c15f339c1ed44c2340216c94ddc1a97fcdb/LICENSE",
+      "sha256": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "url": "https://raw.githubusercontent.com/single-cell-genetics/XClone/00147c15f339c1ed44c2340216c94ddc1a97fcdb/LICENSE"
+    },
+    {
+      "path": "sources/cache/xclone-00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone__model__HMM_NB.py",
+      "sha256": "f6272f51cef5272619ea7ac4981d9430adcc0259e3b1097ef08fe835fd36c5c8",
+      "url": "https://raw.githubusercontent.com/single-cell-genetics/XClone/00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone/model/HMM_NB.py"
+    },
+    {
+      "path": "sources/cache/xclone-00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone__model__HMM_base.py",
+      "sha256": "06d1c85bb73460f0210fb85175e5726fe4f59a1f3cb5c577021aca612dcaf19a",
+      "url": "https://raw.githubusercontent.com/single-cell-genetics/XClone/00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone/model/HMM_base.py"
+    },
+    {
+      "path": "sources/cache/xclone-00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone__model___HMM.py",
+      "sha256": "c686d90181436cc57fdbe5aaca3867428314418dde478db4b1ea62cd63cf9309",
+      "url": "https://raw.githubusercontent.com/single-cell-genetics/XClone/00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone/model/_HMM.py"
+    },
+    {
+      "path": "sources/cache/xclone-00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone__model___RDR_CNVratio.py",
+      "sha256": "b08c808f6cf43fc63c0c2e52b8f47b1d91324088616d7674bcfdbb71c61f6072",
+      "url": "https://raw.githubusercontent.com/single-cell-genetics/XClone/00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone/model/_RDR_CNVratio.py"
+    },
+    {
+      "path": "sources/cache/xclone-00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone__model___RDR_cnv.py",
+      "sha256": "8ab709d4434e8f185ee746d1b4323754acffecce97ba8ca1bfe0c36f6c00b8e5",
+      "url": "https://raw.githubusercontent.com/single-cell-genetics/XClone/00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone/model/_RDR_cnv.py"
+    },
+    {
+      "path": "sources/cache/xclone-00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone__model___RDR_dispersion.py",
+      "sha256": "6fcae97aa42470864ecfab89c6c54dfb5e55460ff0809236e8d2646fa10ae398",
+      "url": "https://raw.githubusercontent.com/single-cell-genetics/XClone/00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone/model/_RDR_dispersion.py"
+    },
+    {
+      "path": "sources/cache/xclone-00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone__model___RDR_smoothing.py",
+      "sha256": "ef921994489f0bc398a829e0b48a856fc2cd9dd0d392c672924dc4abac9bd7db",
+      "url": "https://raw.githubusercontent.com/single-cell-genetics/XClone/00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone/model/_RDR_smoothing.py"
+    },
+    {
+      "path": "sources/cache/xclone-00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone__model__xclone_rdr_wrap.py",
+      "sha256": "c4eca1732c78365da3bdeb2ffa5a277ec5a3961fba7f3fe336c381441576e136",
+      "url": "https://raw.githubusercontent.com/single-cell-genetics/XClone/00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone/model/xclone_rdr_wrap.py"
+    },
+    {
+      "path": "sources/cache/spacna-fulltext.xml",
+      "sha256": "c8e60aec8de3cc378c9915fa04ee4c9d5b99991ad9bb816d1f37acacd27990a1",
+      "url": "https://doi.org/10.1038/s41467-026-72284-0"
+    },
+    {
+      "path": "external/copykat/R/CNA.MCMC.R",
+      "sha256": "8037646a3118a373f13e4b86407b57d2e485fb3bf8332c9598ce1e54223c0b75",
+      "url": "https://github.com/navinlabcode/copykat/blob/01924c0999bb660064da8d3e1561615ac6efb76f/R/CNA.MCMC.R"
+    }
+  ]
+}

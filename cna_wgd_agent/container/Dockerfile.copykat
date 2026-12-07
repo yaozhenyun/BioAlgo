@@ -1,0 +1,14 @@
+FROM bioalgo-candidate:py312-measured-20260923
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    r-base r-base-dev r-cran-mixtools r-cran-mcmcpack r-cran-gplots \
+    r-cran-rcolorbrewer r-cran-rcpparmadillo r-cran-rcppparallel \
+    r-cran-rcppeigen libcurl4-openssl-dev libssl-dev libxml2-dev \
+    && rm -rf /var/lib/apt/lists/*
+COPY copykat /opt/copykat-source
+RUN Rscript -e 'options(timeout=300, repos=c(CRAN="https://cloud.r-project.org")); deps <- strsplit(gsub("[[:space:]]", "", read.dcf("/opt/copykat-source/DESCRIPTION")[1,"Imports"]), ",")[[1]]; missing <- deps[!vapply(deps, requireNamespace, logical(1), quietly=TRUE)]; if(length(missing)) install.packages(missing, Ncpus=2); stopifnot(all(vapply(deps, requireNamespace, logical(1), quietly=TRUE)))'
+RUN R CMD INSTALL --no-build-vignettes /opt/copykat-source && \
+    Rscript -e 'library(copykat); stopifnot(as.character(packageVersion("copykat")) == "1.2.5"); write.table(as.data.frame(installed.packages()[,c("Package","Version")]), "/opt/r-packages.tsv", sep="\t", quote=FALSE, row.names=FALSE)'
+LABEL org.bioalgo.copykat.commit="01924c0999bb660064da8d3e1561615ac6efb76f"
+ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+WORKDIR /work

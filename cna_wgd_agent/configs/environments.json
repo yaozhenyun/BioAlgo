@@ -1,0 +1,11 @@
+[
+  {
+    "id": "candidate-numpy",
+    "kind": "docker",
+    "interpreter": null,
+    "image": "sha256:54cf170ecf6c2adc5f2da450151f3da48d2221a1d126109ad09d875a7a2c9f37",
+    "description": "Explicit build of container/Dockerfile; content-addressed local image",
+    "conda_executable": null,
+    "conda_prefix": null
+  }
+]

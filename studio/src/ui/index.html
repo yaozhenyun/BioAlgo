@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>BioAlgo Studio</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">b<span>°</span></span><div>BioAlgo <strong>Studio</strong><small>RESEARCH WORKSPACE</small></div></div>
+    <button id="new-invocation" class="primary new-run"><span>＋</span> New run</button>
+    <div class="server-card"><span class="server-icon">▤</span><div>Compute server<small>bioalgo-server</small></div><span id="server-dot" class="dot"></span></div>
+    <div class="nav-label">RUNS <span id="run-count">—</span></div>
+    <input id="run-search" class="run-search" placeholder="Search runs or dates" aria-label="Search runs">
+    <nav id="run-list" class="run-list" aria-label="RUNS"><div class="sidebar-empty">Connecting to server…</div></nav>
+    <div class="sidebar-footer"><span class="readonly-symbol">◉</span> Local workspace · server compute<small>Runs continue when Studio closes</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumb-run">BioAlgo</b></div><div class="top-actions"><span id="connection-label" class="muted" role="status">Connecting</span><label class="follow-label"><input id="follow-latest" type="checkbox" checked>Follow latest</label><button id="refresh" class="icon-button" title="Refresh server data" aria-label="Refresh server data">↻</button></div></header>
+    <section class="workspace-header"><div class="workspace-title"><div class="eyebrow">AUTONOMOUS RESEARCH</div><h1 id="run-title">Research workspace</h1><p id="run-subtitle">Connect to inspect or start a bounded run</p></div><div class="workspace-controls"><label>Route<select id="lane-select" aria-label="Select route"><option value="denovo">De novo design</option><option value="parent">Parent refinement</option></select></label><label>Candidate<select id="round-select" aria-label="Select round"><option>No candidate</option></select></label></div></section>
+    <section id="control-bar" class="control-bar" aria-label="Run controls"><div class="control-description"><span class="dot"></span><div><b>Synchronizing controls</b><small>All computation runs on the server</small></div></div><div class="control-actions"></div></section>
+    <section id="live-progress" class="live-progress" aria-label="Live server progress" hidden></section>
+    <div id="error-banner" class="error-banner" role="status" hidden></div>
+    <div class="tabs" role="tablist" aria-label="Workspace content"><button class="active" role="tab" aria-selected="true" data-tab="overview">Overview</button><button role="tab" aria-selected="false" data-tab="results">Metrics</button><button role="tab" aria-selected="false" data-tab="figures">Visualizations</button><button role="tab" aria-selected="false" data-tab="code">Code & reports</button><span id="last-update" class="last-update">Refreshes every 5s</span></div>
+    <div id="content" class="content" role="tabpanel"><div class="loading-state"><span class="loader"></span><h2>Connecting to server</h2><p>Run controls, progress and results appear here.</p></div></div>
+    <footer class="statusbar"><div><span id="footer-dot" class="dot"></span><span id="footer-status">Establishing SSH connection</span></div><span id="footer-path">/opt/bioalgo</span></footer>
+  </main>
+  <dialog id="control-dialog" class="control-dialog" aria-labelledby="dialog-title"><form id="control-form" novalidate><div id="dialog-body"></div><div id="dialog-error" class="dialog-error" role="alert" hidden></div><div class="dialog-actions"><button type="button" id="dialog-cancel">Cancel</button><button type="submit" id="dialog-submit" class="primary">Confirm</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="pause-control.js"></script>
+  <script src="app.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

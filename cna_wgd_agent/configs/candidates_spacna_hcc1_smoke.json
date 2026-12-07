@@ -1,0 +1,10 @@
+[
+  {
+    "id": "RNAWindow9",
+    "code_artifact": "algorithms/streaming_rna_reference_v1/candidate.py",
+    "code_sha256": "ffe6bee2d7c456385d79773efd017ae9621596c14b50ba0201126860296fbba3",
+    "origin": "build_time_reference",
+    "io_contract": "bioalgo_csr_v1",
+    "arguments": ["--window", "9"]
+  }
+]

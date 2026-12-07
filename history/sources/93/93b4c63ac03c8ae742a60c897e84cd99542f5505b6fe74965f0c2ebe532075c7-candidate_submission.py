@@ -1,0 +1,330 @@
+"""Explicit model-owned submissions; invalid drafts remain editable in-session."""
+from .engineering_limits import ceiling, maximum, exceeds, unrestricted, text_scope, text_limits
+import ast
+import json
+import hashlib
+import os
+from pathlib import Path
+import tempfile
+
+from langchain.agents.middleware import before_model
+from langchain_core.tools import tool
+
+from .util import safe_path
+
+
+def _finish(text, submitted):
+    submitted.append(text)
+    return text
+
+
+def submission_exit_middleware(submitted):
+    @before_model(can_jump_to=['end'])
+    def finish_validated_submission(state, runtime):
+        if submitted:
+            return {'jump_to': 'end'}
+        return None
+    return finish_validated_submission
+
+
+def _edited_candidate(path, edits):
+    """Return only the exact model-provided replacements, without writing."""
+    if not isinstance(edits, list) or len(edits) > ceiling(32):
+        raise ValueError('candidate_edits must be a list of at most 32 exact replacements')
+    if not edits:
+        return None
+    if not path.is_file() or not 0 < path.stat().st_size <= ceiling(256_000):
+        raise ValueError('candidate.py must exist and contain 1..256000 bytes')
+    # Decode bytes directly so untouched CRLFs and other source bytes survive.
+    candidate = path.read_bytes().decode('utf-8')
+    for index, edit in enumerate(edits):
+        if (not isinstance(edit, dict) or set(edit) != {'old_string', 'new_string'}
+                or not isinstance(edit['old_string'], str) or not edit['old_string']
+                or not isinstance(edit['new_string'], str)):
+            raise ValueError(f'Edit {index} requires only nonempty old_string and string new_string')
+        if candidate.count(edit['old_string']) != 1:
+            raise ValueError(f'Edit {index} old_string must match exactly once')
+        candidate = candidate.replace(edit['old_string'], edit['new_string'], 1)
+        if not 0 < len(candidate.encode('utf-8')) <= ceiling(256_000):
+            raise ValueError('Edited candidate.py must contain 1..256000 bytes')
+    return candidate.encode('utf-8')
+
+
+def _syntax_context(path):
+    """Bounded draft evidence for model-owned repair, never a suggested fix."""
+    content = path.read_bytes()
+    text = content.decode('utf-8')
+    try:
+        # Match the syntax/compiler checks without importing or executing code.
+        ast.parse(text, filename='candidate.py')
+        compile(text, 'candidate.py', 'exec', dont_inherit=True)
+    except RecursionError:
+        # The primary compile screen reports this refusal; no syntax line is available.
+        return None
+    except SyntaxError as exc:
+        if exc.lineno is None:
+            return None
+        lines = text.splitlines()
+        start = max(1, exc.lineno - 3)
+        end = min(len(lines), exc.lineno + 3)
+        return {
+            'file': 'candidate.py', 'sha256': hashlib.sha256(content).hexdigest(),
+            'line': exc.lineno, 'column': exc.offset,
+            'source_lines': [
+                {'line': number, 'text': lines[number - 1].encode('utf-8')[:400].decode('utf-8', errors='ignore'),
+                 'truncated': len(lines[number - 1].encode('utf-8')) > 400}
+                for number in range(start, end + 1)],
+            'scope': 'Current draft source data only; no code was executed and no repair is prescribed',
+        }
+    return None
+
+
+def make_candidate_submission(directory, submitted, audit=None):
+    directory = Path(directory)
+    from pydantic import BaseModel, ConfigDict
+    # A failed syntax precheck must not discard a model-authored design supplied
+    # in that same call. Keep it only within this tool/session and only while
+    # design.md is absent; any workspace design or new argument takes priority.
+    pending_design = None
+
+    class SubmissionArguments(BaseModel):
+        model_config = ConfigDict(extra='forbid', strict=True)
+        design_content: str | None = None
+        candidate_edits: list[dict] | None = None
+
+    @tool(args_schema=SubmissionArguments)
+    def submit_candidate(design_content: str | None = None, candidate_edits: list[dict] | None = None):
+        """Validate candidate.py and finish. Optional candidate_edits applies at most 32 model-authored exact unique replacements (old_string, new_string only), then validates in this same call, including the last request. No automatic code repair is performed. Optional design_content supplies model-authored design.md; valid inline design survives a failed precheck in this session while design.md is absent. All checks must pass before saving that design. Invalid repaired code remains an unsubmitted model draft. Never executes candidate code or proves performance."""
+        nonlocal pending_design
+        from .autonomous import check_candidate_code
+        design_path = directory / 'design.md'
+        if design_content is not None or design_path.exists() or design_path.is_symlink():
+            pending_design = None
+        reused_design = design_content is None and pending_design is not None
+        effective_design = pending_design if reused_design else design_content
+        errors = []
+        valid_candidate = False
+        for name in ('candidate.py', 'design.md'):
+            if (directory / name).is_symlink():
+                errors.append({'file': name, 'reason': name + ' must not be a symbolic link'})
+                continue
+            path = safe_path(directory, name)
+            if name == 'design.md' and effective_design is not None:
+                if not effective_design.strip() or not 0 < len(effective_design.encode('utf-8')) <= ceiling(256_000):
+                    errors.append({'file': name, 'reason': name + ' must contain 1..256000 UTF-8 bytes of nonempty text'})
+                elif path.exists() and not path.is_file():
+                    errors.append({'file': name, 'reason': name + ' must be a regular file'})
+                elif not path.exists():
+                    pending_design = effective_design
+                continue
+            if not path.is_file() or not 0 < path.stat().st_size <= ceiling(256_000):
+                errors.append({'file': name, 'reason': name + ' must contain 1..256000 bytes'})
+            elif name == 'candidate.py':
+                valid_candidate = True
+        if candidate_edits is not None and not errors:
+            candidate_path = safe_path(directory, 'candidate.py')
+            try:
+                replacement = _edited_candidate(candidate_path, candidate_edits)
+            except (ValueError, UnicodeError) as exc:
+                errors.append({'file': 'candidate.py', 'reason': str(exc)})
+            else:
+                if replacement is not None:
+                    before = hashlib.sha256(candidate_path.read_bytes()).hexdigest()
+                    candidate_path.write_bytes(replacement)
+                    if audit:
+                        audit[-1].setdefault('candidate_submission_edits', []).append({
+                            'source': 'model_tool_arguments', 'edit_count': len(candidate_edits),
+                            'edits_sha256': hashlib.sha256(json.dumps(candidate_edits, ensure_ascii=False,
+                                sort_keys=True).encode('utf-8')).hexdigest(),
+                            'before_sha256': before,
+                            'after_sha256': hashlib.sha256(replacement).hexdigest(),
+                        })
+        syntax = check_candidate_code(directory / 'candidate.py') if valid_candidate else None
+        if syntax is not None and not syntax['passed']:
+            errors.append({'file': 'candidate.py', 'reason': syntax['reason']})
+        context = _syntax_context(directory / 'candidate.py') if syntax is not None and not syntax['passed'] else None
+        diagnostic = {'accepted': not errors, 'errors': errors}
+        if audit:
+            audit[-1].setdefault('candidate_submission_validation', []).append(diagnostic)
+        draft_state = None
+        if pending_design is not None:
+            draft_state = {
+                'status': 'retained_in_session' if errors else 'committed',
+                'sha256': hashlib.sha256(pending_design.encode('utf-8')).hexdigest(),
+                'bytes': len(pending_design.encode('utf-8')), 'reused': reused_design,
+                'source': 'model_design_content',
+            }
+        if errors:
+            if audit and draft_state is not None:
+                audit[-1].setdefault('candidate_design_drafts', []).append(draft_state)
+            return json.dumps({**diagnostic, 'syntax': syntax,
+                               **({'source_context': context} if context is not None else {}),
+                               **({'design_draft': draft_state} if draft_state is not None else {}),
+                               'next_action': 'Repair all reported errors with model-authored exact replacements. '
+                                              'submit_candidate(candidate_edits=[{"old_string":"exact draft text",'
+                                              '"new_string":"your corrected text"}]) repairs and validates in one request, '
+                                              'including the final request. repair_candidate_files also remains available '
+                                              'before final submission. Missing design.md can '
+                                              'be supplied as model-authored design_content directly in submit_candidate. '
+                                              + ('The valid inline design is retained in this session; submit_candidate() '
+                                                 'will reuse it if design.md remains absent. New design text or a workspace '
+                                                 'design supersedes the draft.' if draft_state is not None else '')})
+        if effective_design is not None:
+            # Do not overwrite even an old design if candidate validation fails.
+            # Exclusive staging and replace also avoid accepting a partial write.
+            temporary = None
+            try:
+                with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=directory,
+                                                 prefix='.design-submit-', suffix='.tmp', delete=False) as stream:
+                    temporary = Path(stream.name)
+                    stream.write(effective_design)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                os.replace(temporary, safe_path(directory, 'design.md'))
+            finally:
+                if temporary is not None and temporary.exists():
+                    temporary.unlink()
+        if audit and draft_state is not None:
+            audit[-1].setdefault('candidate_design_drafts', []).append(draft_state)
+        pending_design = None
+        return _finish('Model submitted candidate.py and design.md after syntax/import checks; scientific evaluation remains pending.',
+                       submitted)
+
+    submit_candidate.handle_validation_error = lambda _: json.dumps({
+    'accepted': False, 'reason': 'Use only optional design_content (string or null) and candidate_edits '
+                               '(list of exact replacement objects or null); no other arguments are accepted',
+    'next_action': 'Keep candidate.py in the workspace; supply only model-authored exact repairs and any missing design'})
+    return submit_candidate
+
+
+def make_candidate_repair(directory):
+    """One bounded model-owned repair can update both submission files."""
+    directory = Path(directory)
+    from pydantic import BaseModel, ConfigDict
+
+    class RepairArguments(BaseModel):
+        model_config = ConfigDict(extra='forbid', strict=True)
+        candidate_edits: list[dict]
+        design_content: str | None = None
+
+    @tool(args_schema=RepairArguments)
+    def repair_candidate_files(candidate_edits: list[dict], design_content: str | None = None) -> str:
+        """Apply exact unique replacements to candidate.py and optional full design.md text. Each edit has only old_string and new_string. All validation precedes writes; no code is generated or executed by this tool."""
+        try:
+            if not isinstance(candidate_edits, list) or len(candidate_edits) > 32:
+                raise ValueError('candidate_edits must be a list of at most 32 exact replacements')
+            if not candidate_edits and design_content is None:
+                raise ValueError('Supply at least one candidate edit or design_content')
+            if design_content is not None and (not isinstance(design_content, str)
+                    or not 0 < len(design_content.encode('utf-8')) <= ceiling(256_000)):
+                raise ValueError('design_content must contain 1..256000 UTF-8 bytes')
+            if any((directory / name).is_symlink() for name in ('candidate.py', 'design.md')):
+                raise ValueError('Candidate repair does not follow symbolic links')
+            candidate_path = safe_path(directory, 'candidate.py')
+            design_path = safe_path(directory, 'design.md')
+            if design_content is not None and design_path.exists() and not design_path.is_file():
+                raise ValueError('design.md must be a regular file or an absent path')
+            candidate = _edited_candidate(candidate_path, candidate_edits)
+        except (ValueError, UnicodeError) as exc:
+            return json.dumps({'accepted': False, 'reason': str(exc),
+                               'next_action': 'Correct the repair arguments; no files were changed'})
+        # Both paths and every edit/size are validated before either file changes.
+        # Filesystem I/O failures propagate rather than claiming an atomic commit.
+        changed = []
+        if candidate is not None:
+            candidate_path.write_bytes(candidate)
+            changed.append('candidate.py')
+        if design_content is not None:
+            design_path.write_text(design_content, encoding='utf-8')
+            changed.append('design.md')
+        return json.dumps({'accepted': True, 'changed': changed,
+                           'next_action': 'Call submit_candidate to validate the files; scientific evaluation is still pending'})
+
+    repair_candidate_files.handle_validation_error = lambda error: json.dumps({
+        'accepted': False, 'reason': 'Use only candidate_edits (a list of exact replacement objects) '
+                                     'and optional design_content (a string); invalid argument fields or types',
+        'next_action': 'Correct the repair arguments; no files were changed'})
+    return repair_candidate_files
+
+
+def make_review_submission(directory, submitted, *, review_context=None, audit=None, design_context=None):
+    directory = Path(directory)
+    from pydantic import BaseModel, ConfigDict, Field
+
+    if review_context is not None and design_context is not None:
+        raise ValueError('Source and fresh design review contexts are mutually exclusive')
+    document_extra = None
+    if design_context is not None:
+        from .design_review import design_review_schema
+        document_extra = {'anyOf': [design_review_schema(), {'type': 'null'}]}
+    if review_context is not None:
+        from .review_schema import review_document_schema
+        document_extra = {'anyOf': [review_document_schema(review_context['source_files']), {'type': 'null'}]}
+
+    class ReviewArguments(BaseModel):
+        model_config = ConfigDict(extra='forbid', strict=True)
+        document: dict | None = Field(default=None, json_schema_extra=document_extra)
+        content: str | None = None
+
+    def record(content, accepted, reason=None):
+        if audit:
+            bounded = isinstance(content, str) and len(content.encode('utf-8')) <= 64_000
+            audit[-1].setdefault('review_submission_validation', []).append({
+                'accepted': accepted, 'reason': reason,
+                'content_sha256': hashlib.sha256(content.encode('utf-8')).hexdigest()
+                    if isinstance(content, str) else None,
+                # Model-authored review only; no tool messages or patient inputs.
+                'submitted_content': content if bounded else None})
+
+    @tool(args_schema=ReviewArguments)
+    def submit_review(document: dict | None = None, content: str | None = None):
+        """Submit the complete review as document={blockers:[...],recommendations:[...]}. Prefer this JSON object over a JSON-encoded string. Legacy content accepts the JSON string instead; supply exactly one argument. Never submit placeholders. Ends only after full validation; concrete issues remain distinct from untested hypotheses."""
+        try:
+            if (document is None) == (content is None):
+                raise ValueError('Supply exactly one of document (JSON object) or legacy content (JSON string)')
+            if document is not None:
+                content = json.dumps(document, ensure_ascii=False, allow_nan=False)
+            if not isinstance(content, str) or len(content.encode('utf-8')) > 64_000:
+                raise ValueError('Review must be at most 64000 UTF-8 bytes')
+            document = json.loads(content)
+            if not isinstance(document, dict) or not all(isinstance(document.get(k), list)
+                                                         for k in ('blockers', 'recommendations')):
+                raise ValueError('Review requires blockers and recommendations lists')
+            if review_context is not None:
+                from .review_evidence import validate_review_evidence
+                document = validate_review_evidence(document, **review_context)
+            if design_context is not None:
+                document = design_context.validate(document)
+            # Finish strict JSON validation before exclusive file creation.
+            # NaN/Infinity (including overflowing exponents) must not leave a
+            # partial review that prevents the model correcting its submission.
+            serialized = json.dumps(document, ensure_ascii=False, indent=2, allow_nan=False)
+        except (ValueError, TypeError) as exc:
+            record(content, False, str(exc))
+            return json.dumps({'accepted': False, 'reason': str(exc),
+                               'errors': getattr(exc, 'errors', []),
+                               'next_action': 'Correct the complete review and call submit_review(document={...}); '
+                                              'do not submit placeholders or remove substantive findings merely to pass formatting'})
+        with safe_path(directory, 'review.json').open('x', encoding='utf-8') as stream:
+            stream.write(serialized)
+        record(content, True)
+        return _finish('Model submitted review.json; this review cannot certify numerical performance.', submitted)
+
+    def argument_error(_):
+        reason = 'Use exactly one document object or legacy content string, with no extra arguments'
+        record(None, False, reason)
+        return json.dumps({'accepted': False, 'reason': reason})
+    submit_review.handle_validation_error = argument_error
+
+    if design_context is not None:
+        from .design_review import DESIGN_REVIEW_INSTRUCTIONS
+        submit_review.description += '\n' + DESIGN_REVIEW_INSTRUCTIONS
+        submit_review.description += '\nCurrent design input bindings: ' + json.dumps(design_context.contract['files'])
+    if review_context is not None:
+        from .review_evidence import REVIEW_EVIDENCE_INSTRUCTIONS
+        submit_review.description += '\n' + REVIEW_EVIDENCE_INSTRUCTIONS
+        submit_review.description += '\nController source bindings (copy the SHA exactly): ' + json.dumps([
+            {'name': name, 'sha256': hashlib.sha256(text.encode('utf-8')).hexdigest(),
+             'line_count': len(text.splitlines())}
+            for name, text in review_context['source_files'].items()])
+    return submit_review

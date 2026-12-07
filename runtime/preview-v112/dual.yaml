@@ -1,0 +1,100 @@
+name: autonomous-copykat-dual-route-bin25-qualification-c21
+mode: copykat_autonomous
+campaign_output_root: /opt/bioalgo/external_runs/cna_wgd_agent
+campaign_version: copykat-four-patient-multimodal-3
+real_data_acceptance: copykat-relative-10-v1
+execution_backend: container
+allow_local_execution: false
+development_panel: benchmarks/copykat/panels/development-206003/manifest.json
+regression_panels:
+- benchmarks/copykat/panels/regression-306007/manifest.json
+- benchmarks/copykat/panels/regression-306108/manifest.json
+lessons_file: /opt/bioalgo/runtime/revisions/bin-qualification-20261016-v5/parent-lessons.md
+qualification_seed: 2026102211
+real_suite: configs/real_benchmark_p2_p5_p6_p9_suite.json
+real_protocol: configs/real_benchmark_p2_p5_p6_p9_inputs.json
+profile: data/simulation_reference_kidney/profile-v2
+research_package: sources/research/copykat-20260927-a9/manifest.json
+candidate_image: sha256:6c96cb1c2cde6819d5e8e0e9a891765eea9cec7ad9071ca345becb2f1d8243b9
+candidate_timeout_seconds: 600
+candidate_execution_limits:
+  memory_limit: 6g
+  cpu_limit: 2
+maximum_dense_entries: 80000000
+max_rounds: 5
+resolved_search_merit_version: joint-cna-wgd-subclone-v2-search-coverage-v2
+provider:
+  prompt_cache: true
+  socket_timeout_seconds: 300
+  generation_timeout_seconds: null
+  max_retries: 1
+  reasoning_effort: low
+  max_output_tokens: null
+  stream_wire_limit_bytes: null
+  tool_backend: json_action
+  max_input_characters: null
+seed_candidate:
+  id: archived-subclone-a6b7ab30
+  code_artifact: algorithms/seeds/20261205-archived-parent-a6b7ab30/candidate.py
+  code_sha256: a6b7ab309fbc9eca5b5117e975875762c1feadcb51b58ffb56786c5de67fa1f3
+  origin: runtime_api_generated
+  io_contract: npz_multimodal_v2
+  arguments: []
+  output_resolution: bin
+  genes_per_bin: 25
+supplemental_real:
+  protocol: data/zzh_hcc_expansion_20261013/prepared_run1/identities/protocol.json
+  maximum_dense_entries: 200000000
+  candidate_execution_limits:
+    memory_limit: 16g
+    cpu_limit: 2
+  candidate_timeout_seconds: 1800
+  copykat_baseline: benchmarks/copykat/supplemental-hra000437-v1-retry1-20261015/frozen/manifest.json
+  compatibility_receipt:
+    path: /opt/bioalgo/runtime/releases/research-feedback-20261105/baseline-compatibility.json
+    sha256: 8cd6a2adf0f181be94f8f41b5cc5ba2567041aa10ce1347dc161c22f80f7e318
+algorithm_route: both
+execution_parallelism:
+  max_workers: 8
+  cpu_budget: 16
+  memory_budget_gib: 128
+qualification_seeds:
+  parent: 2026102211
+  denovo: 2026102212
+artifact_retention:
+  enabled: true
+  minimum_free_gib: 100
+  maximum_run_gib: 60
+literature_catalog: /opt/bioalgo/runtime/revisions/bin-qualification-20261016-v5/evidence/literature-identity-corrected-20261016-v1/manifest.json
+output_resolution: bin
+genes_per_bin: 25
+agent_workflow: four-role-v1
+knowledge_snapshot:
+  root: /opt/bioalgo/runtime/releases/knowledge-wgd-20261114-v1/knowledge-base-v4
+  manifest_sha256: dffa92828e2b96bb67601bcbc254e62c54460e14a8a8871593c7161268b401b8
+wgd_task:
+  version: joint-cna-wgd-subclone-v2
+wgd_assets:
+  manifest: /opt/bioalgo/runtime/assets/wgd-subclone-compact-20261108-v1/manifest.json
+  sha256: 7fa261d65092a7ad486180c4875c5b5ff2534a1ec2a61349d2f1160fa293493b
+engineering_limits:
+  mode: unrestricted
+  context_target_characters: 120000
+  context_hard_characters: null
+  planning_pacing: true
+  efficient_rounds: true
+  model_budget_multiplier: 4
+  planning_extra_requests: 20
+  review_repair_attempts: 2
+fixed_evaluation_cache: /opt/bioalgo/runtime/fixed-evaluations/v1
+execution_error_harness: true
+implementation_ownership: true
+stepwise_diagnostics: true
+prepared_input_cache: /opt/bioalgo/runtime/prepared-inputs/v1
+
+subclone_refit_guidance: true
+dual_development_guidance: true
+clone_review_repair: true
+parent_literature_catalog:
+  path: /opt/bioalgo/cna_wgd_agent/sources/research/denovo-catalogs/studio-20261206T043819Z-f47a10df-parent/manifest.json
+  sha256: 482e850e125e43e1bbe13873e1ac49c9b85bc2ec07925e0540b434b474cbd9e5

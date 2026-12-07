@@ -1,0 +1,5 @@
+# Extend an existing approved candidate image without reinstalling its libraries.
+# Pass a locally inspected immutable image ID as BASE_IMAGE when building.
+ARG BASE_IMAGE=bioalgo-candidate:py312
+FROM ${BASE_IMAGE}
+RUN apt-get update && apt-get install -y --no-install-recommends time && rm -rf /var/lib/apt/lists/*

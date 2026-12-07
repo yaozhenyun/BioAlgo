@@ -1,0 +1,159 @@
+{
+  "aggregation": "equal_section_mean_on_frozen_common_bins_v1",
+  "required_patients": [
+    "P2",
+    "P5",
+    "P6",
+    "P9"
+  ],
+  "scope": "Four public development patients, equal section profiles then equal patient weighting. P2/P5/P9 FACETS remain provisional. All CopyKAT-retained tissue fixed before candidate evaluation. No prediction-derived tumor filtering, unseen-patient, spot DNA, absolute-copy or WGD truth claim.",
+  "protocol": "configs/real_benchmark_p2_p5_p6_p9_inputs.json",
+  "kind": "frozen_copykat_real_suite_v1",
+  "sections": [
+    {
+      "id": "P2_ST_rep1",
+      "dataset_id": "P2_ST_rep1_full",
+      "patient_id": "P2",
+      "observation": "data/st_cnabench/observations/P2_ST_rep1_full/manifest.json",
+      "observation_sha256": "eea91a08d924e1e19c91af80bf87eb105029547f055a597a368ca969add4a917",
+      "domain": "baselines/copykat/p2_p6-v1/sections/P2_ST_rep1/domain/manifest.json",
+      "domain_sha256": "7ee369cce34b57a618d44bc24b0c80bbf9e4161ab7a943da3057dbc6fea31183"
+    },
+    {
+      "id": "P2_ST_rep2",
+      "dataset_id": "P2_ST_rep2_full",
+      "patient_id": "P2",
+      "observation": "data/st_cnabench/observations/P2_ST_rep2_full/manifest.json",
+      "observation_sha256": "7dcff7906e67ae812d6120b2e8a56e8aa3db2e0bee879e5f7c83a31ab44fdbca",
+      "domain": "baselines/copykat/p2_p6-v1/sections/P2_ST_rep2/domain/manifest.json",
+      "domain_sha256": "55e90419ca70c2710e6017c3d88ef45e0790a939ec11b8ec381a7da44bbc5ec6"
+    },
+    {
+      "id": "P2_ST_rep3",
+      "dataset_id": "P2_ST_rep3_full",
+      "patient_id": "P2",
+      "observation": "data/st_cnabench/observations/P2_ST_rep3_full/manifest.json",
+      "observation_sha256": "9b04a38212ccb9b703d7f3e6239722b9946ae9af3477838db08e629978d87874",
+      "domain": "baselines/copykat/p2_p6-v1/sections/P2_ST_rep3/domain/manifest.json",
+      "domain_sha256": "f327883fdea928d35644fd0c3759a66e2eefb79d810fd833fa57e5a3b3bbf4a0"
+    },
+    {
+      "id": "P5_ST_rep1",
+      "dataset_id": "P5_ST_rep1_full",
+      "patient_id": "P5",
+      "observation": "data/st_cnabench/observations/P5_ST_rep1_full/manifest.json",
+      "observation_sha256": "8200b5919c962c5170a2938987209183c692d78c6ff0d69c7dd1f3a28095c2a0",
+      "domain": "baselines/copykat/p2_p5_p6_p9-v1/sections/P5_ST_rep1/domain/manifest.json",
+      "domain_sha256": "84464adcb46f5400e5f13b245729d8f110572b032c50aa779890d6d9b4bfef12"
+    },
+    {
+      "id": "P5_ST_rep2",
+      "dataset_id": "P5_ST_rep2_full",
+      "patient_id": "P5",
+      "observation": "data/st_cnabench/observations/P5_ST_rep2_full/manifest.json",
+      "observation_sha256": "fdd792af34b98fc54fc26f753bc100a838635230fca291e61811906b8ca0ccd2",
+      "domain": "baselines/copykat/p2_p5_p6_p9-v1/sections/P5_ST_rep2/domain/manifest.json",
+      "domain_sha256": "d62ffeb73a6c62173aa99854aa20ae21a1dbb54080622913af36ae1e6ba0ec9d"
+    },
+    {
+      "id": "P5_ST_rep3",
+      "dataset_id": "P5_ST_rep3_full",
+      "patient_id": "P5",
+      "observation": "data/st_cnabench/observations/P5_ST_rep3_full/manifest.json",
+      "observation_sha256": "2aff99e24457b58c9bc33a5463da83bfabe040cd26c5b1cbf1f9ebc2c26ed05f",
+      "domain": "baselines/copykat/p2_p5_p6_p9-v1/sections/P5_ST_rep3/domain/manifest.json",
+      "domain_sha256": "69f973ee47c4770542a2be70189de14f25d0d53d8e786a831abcc1161452fc2e"
+    },
+    {
+      "id": "P6_vis_rep1",
+      "dataset_id": "P6_vis_rep1_full",
+      "patient_id": "P6",
+      "observation": "data/st_cnabench/observations/P6_vis_rep1_full/manifest.json",
+      "observation_sha256": "32d264cfccf54c52007ffd44baadcfe5ae9e460f6c0fc33698b6d592d047a1ec",
+      "domain": "baselines/copykat/p6/domain/manifest.json",
+      "domain_sha256": "4794bd24a2a75056440f17ab4fb5a0c923640d6f5ad0a1125453acc5ac68004c"
+    },
+    {
+      "id": "P9_ST_rep1",
+      "dataset_id": "P9_ST_rep1_full",
+      "patient_id": "P9",
+      "observation": "data/st_cnabench/observations/P9_ST_rep1_full/manifest.json",
+      "observation_sha256": "52018a33567d8876d3a235a67e50b865a09329b3ef2b96b90452a15bb8ea9081",
+      "domain": "baselines/copykat/p2_p5_p6_p9-v1/sections/P9_ST_rep1/domain/manifest.json",
+      "domain_sha256": "f7c6fb5d8e5e8d371d01ebeda7e79d69c4b79b7236ab538bb587c46a82bd7743"
+    },
+    {
+      "id": "P9_ST_rep2",
+      "dataset_id": "P9_ST_rep2_full",
+      "patient_id": "P9",
+      "observation": "data/st_cnabench/observations/P9_ST_rep2_full/manifest.json",
+      "observation_sha256": "502c6328b1fc9e88e265c7a310c93162426470a9ac3897bccf646ac9d6a2aa71",
+      "domain": "baselines/copykat/p2_p5_p6_p9-v1/sections/P9_ST_rep2/domain/manifest.json",
+      "domain_sha256": "00835fbd937bbe350ea91f86048116bc2ab2bfb8caf4015828928fa6395990ad"
+    },
+    {
+      "id": "P9_ST_rep3",
+      "dataset_id": "P9_ST_rep3_full",
+      "patient_id": "P9",
+      "observation": "data/st_cnabench/observations/P9_ST_rep3_full/manifest.json",
+      "observation_sha256": "f9d6881bf78420a758d9b8b5bdcf62af775a416785226e30bcb678d8409fb846",
+      "domain": "baselines/copykat/p2_p5_p6_p9-v1/sections/P9_ST_rep3/domain/manifest.json",
+      "domain_sha256": "1da880b6a143c38e136ec643365d893bedb5241eed68072e67814160beffbb15"
+    }
+  ],
+  "patients": [
+    {
+      "id": "P2",
+      "scientific_status": "provisional_low_purity_not_accepted_ground_truth",
+      "formal_ground_truth_accepted": false,
+      "scope": "Exploratory patient-level bulk RNA/DNA concordance with provisional FACETS. Equal mean of three section profiles on common baseline bins; all CopyKAT-retained tissue spots. Low purity 0.2755, many TCN=0 segments, no independently annotated tumor region or spot DNA.",
+      "sections": [
+        "P2_ST_rep1",
+        "P2_ST_rep2",
+        "P2_ST_rep3"
+      ],
+      "frozen_manifest": "baselines/copykat/p2_p5_p6_p9-v1/patients/P2/manifest.json",
+      "frozen_manifest_sha256": "93dcb7067cd7bdb407dba63c3d0b0a0837c4b76b7f7431b3c3581c921add9404"
+    },
+    {
+      "id": "P5",
+      "scientific_status": "provisional_not_accepted_ground_truth",
+      "formal_ground_truth_accepted": false,
+      "scope": "Exploratory patient-level bulk FACETS concordance, all retained tissue and three equally weighted sections; fit uncertainty retained, not independent validation or spot/absolute-copy/WGD truth.",
+      "sections": [
+        "P5_ST_rep1",
+        "P5_ST_rep2",
+        "P5_ST_rep3"
+      ],
+      "frozen_manifest": "baselines/copykat/p2_p5_p6_p9-v1/patients/P5/manifest.json",
+      "frozen_manifest_sha256": "f403edfd7a5757b2636d52f655d0228b6d185030ec38e0f93c5378b6ae2a3b58"
+    },
+    {
+      "id": "P6",
+      "scientific_status": "public_matched_bulk_total_copy_reference",
+      "formal_ground_truth_accepted": true,
+      "scope": "Public patient-level matched bulk DNA concordance on the unchanged historical P6 CopyKAT domain; not spot DNA, absolute copy or WGD truth.",
+      "sections": [
+        "P6_vis_rep1"
+      ],
+      "frozen_manifest": "baselines/copykat/p2_p5_p6_p9-v1/patients/P6/manifest.json",
+      "frozen_manifest_sha256": "53fda409b78e85bfd6c717136c4ad383b4cbac14ec075a3554faea833aee3799"
+    },
+    {
+      "id": "P9",
+      "scientific_status": "provisional_not_accepted_ground_truth",
+      "formal_ground_truth_accepted": false,
+      "scope": "Exploratory patient-level bulk FACETS concordance, all retained tissue and three equally weighted sections; fit uncertainty retained, not independent validation or spot/absolute-copy/WGD truth.",
+      "sections": [
+        "P9_ST_rep1",
+        "P9_ST_rep2",
+        "P9_ST_rep3"
+      ],
+      "frozen_manifest": "baselines/copykat/p2_p5_p6_p9-v1/patients/P9/manifest.json",
+      "frozen_manifest_sha256": "8da01258c8e63deda75dd4d81477a70faadadba7e738212b2e8b9fef6ab55dcb"
+    }
+  ],
+  "plan_sha256": "91b127be5536ac452a01d232b4519270566400b9c484cd1ec8b9ef574057baf1",
+  "inference_reruns": 0,
+  "protocol_sha256": "0257858454f5747b4a50ecd7686f1bb56265197b26e8f1d6b3a78118b8bd8562"
+}

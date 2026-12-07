@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "image": "sha256:42ef34ba60a8450e33cc490c0f6386db68952affb25074183a017acdc57c793e",
+  "timeout_seconds": 600,
+  "scope": "Three P2 ST sections, one patient, reference-free RNA execution; provisional patient FACETS linked separately; no formal DNA accuracy claims.",
+  "required_tasks": [
+    "cna_profile",
+    "rna_proxy_profile",
+    "published_dna_correlation",
+    "normal_diploid_rmse",
+    "cn_loh",
+    "published_cn_loh",
+    "segmentation_accuracy",
+    "subclone_genomic_profile",
+    "tumor_normal",
+    "subclone_detection_in_slice",
+    "subclone_detection_organ",
+    "clonal_evolution",
+    "cna_resolution",
+    "computational_efficiency",
+    "published_mouse_clone_correlation"
+  ],
+  "datasets": [
+    {
+      "id": "P2_ST_rep1_full",
+      "observation": "data/st_cnabench/observations/P2_ST_rep1_full/manifest.json",
+      "patient_id": "P2",
+      "section_id": "P2_ST_rep1",
+      "evaluations": [
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "published_mouse_clone_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        }
+      ]
+    },
+    {
+      "id": "P2_ST_rep2_full",
+      "observation": "data/st_cnabench/observations/P2_ST_rep2_full/manifest.json",
+      "patient_id": "P2",
+      "section_id": "P2_ST_rep2",
+      "evaluations": [
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "published_mouse_clone_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        }
+      ]
+    },
+    {
+      "id": "P2_ST_rep3_full",
+      "observation": "data/st_cnabench/observations/P2_ST_rep3_full/manifest.json",
+      "patient_id": "P2",
+      "section_id": "P2_ST_rep3",
+      "evaluations": [
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "published_cn_loh",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        },
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "published_mouse_clone_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No accepted matched evidence for this task. P2 bulk FACETS remains provisional and no independent spot labels or frozen tumor-region aggregation are available."
+        }
+      ]
+    }
+  ]
+}

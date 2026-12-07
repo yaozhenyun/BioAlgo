@@ -1,0 +1,24 @@
+{
+  "scope": "Engineering relative RNA CNA estimator using supplied calibration references and genomic order. Historical WGD, absolute copy number and biological validation remain unsupported.",
+  "development": {"seeds": [5101, 5107], "split": "development", "spots": 96, "genes": 600},
+  "independent_evaluation": {
+    "seeds": [8209, 8231, 8263, 8291, 8329, 8363, 8389, 8423, 8461, 8501],
+    "split": "evaluation", "spots": 96, "genes": 600,
+    "scenarios": ["no_cna", "cna", "wgd", "low_depth", "mixed", "transcriptional", "reference_contamination"],
+    "freeze": "Freeze one candidate code hash before generating this batch. Never repair from its results; a rejected candidate requires a new independent evaluation plan."
+  },
+  "baseline": "Existing unchanged project RNA reference, same allowed information tier and same frozen E1 evaluator threshold 0.25",
+  "requirements": {
+    "execution_failures": 0,
+    "mean_callable_coverage_minimum": 0.95,
+    "each_world_callable_coverage_minimum": 0.80,
+    "mean_world_rmse_ratio_maximum": 0.90,
+    "mean_gain_f1_at_least_baseline": true,
+    "mean_loss_f1_at_least_baseline": true,
+    "f1_aggregation": "Compare across CNA-containing scenarios cna, wgd, low_depth, mixed, reference_contamination; report no-CNA/transcriptional false signals separately.",
+    "rmse_aggregation": "Use all planned worlds, with failures counted explicitly. Require all metrics defined for planned eligible comparisons. Report coverage so abstention cannot masquerade as accuracy.",
+    "input_semantics": ["zero-depth abstention", "genomic permutation equivariance", "masked-count invariance", "masked entries uncallable", "all-zero input abstention"],
+    "uncertainty": "Report paired per-seed RMSE differences and seed-block bootstrap 95% interval; scenarios sharing a seed are not independent samples."
+  },
+  "limits": ["One synthetic generator family is not biological or cross-generator validation", "No tuning of evaluator metrics, thresholds or simulator", "Report scenario-specific regressions rather than hiding them in aggregates", "Real data application demonstrates usability only unless independent truth exists"]
+}

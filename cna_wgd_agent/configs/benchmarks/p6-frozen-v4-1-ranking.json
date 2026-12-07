@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "methods": ["FrozenCandidate"],
+  "comparison_protocol": "Single frozen v4.1 engineering candidate, SHA256 da0e16c623ad0f753753443e83f223a68469538b46cf71be59074244c7818690, on the existing bounded P6 input (2000 spots, 6000 genes, supplied normal reference). This is a readiness example, not a multi-method ranking or held-out algorithm selection. Resource scope and immutable environment are in the measured report; no DNA accuracy is available.",
+  "groups": [
+    {
+      "id": "cna-fidelity",
+      "metrics": [
+        {"task": "cna_profile", "metric": "PCC"},
+        {"task": "cna_profile", "metric": "Max_Macro_F1"}
+      ],
+      "datasets": [{
+        "dataset_id": "P6_vis_rep1", "study_id": "cSCC_P6_demo",
+        "reports": {"cna_profile": {"status": "blocked", "unavailable_reason": "Matched official FACETS VCF not acquired; no DNA accuracy report exists."}}
+      }]
+    },
+    {
+      "id": "measured-resources",
+      "metrics": [
+        {"task": "computational_efficiency", "metric": "runtime_sec"},
+        {"task": "computational_efficiency", "metric": "peak_rss_kib"}
+      ],
+      "datasets": [{
+        "dataset_id": "P6_vis_rep1", "study_id": "cSCC_P6_demo",
+        "reports": {"computational_efficiency": {
+          "path": "../../runs/benchmark-p6-suite-v4-1-clone-view-20260923/suite/p6-efficiency/result.json",
+          "sha256": "f0f6d7f1b7b5af9260dfcc8e9150842216c1f56420296e3dae3504b1c771f8ee"
+        }}
+      }]
+    }
+  ]
+}

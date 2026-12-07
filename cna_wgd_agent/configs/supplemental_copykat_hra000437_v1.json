@@ -1,0 +1,31 @@
+{
+  "version": "supplemental-copykat-hra000437-v1",
+  "baseline": "official CopyKAT 1.2.5",
+  "population": [
+    "HCC-1L",
+    "HCC-1T",
+    "CHC-1L",
+    "CHC-1T",
+    "HCC-3L",
+    "HCC-3T",
+    "HCC-4L",
+    "HCC-4T",
+    "ICC-1L"
+  ],
+  "patient_count": 5,
+  "bin_size": 100000,
+  "genome_build": "GRCh37",
+  "mean_delta_PCC_min": 0.0,
+  "mean_delta_Macro_AUC_min": 0.0,
+  "patient_PCC_drop_max": 0.02,
+  "patient_Macro_AUC_drop_max": 0.02,
+  "patient_Gain_AUC_drop_max": 0.03,
+  "patient_Loss_AUC_drop_max": 0.03,
+  "baseline_domain_coverage_required": 1.0,
+  "candidate_full_coverage_min": 0.95,
+  "aggregation": "Region-specific DNA scoring, equal regions within patient, equal five patients",
+  "undefined_metrics": "fail closed; absent DNA class cannot be imputed",
+  "primary_four_patient_gates": "unchanged",
+  "truth_scope": "Same-region adjacent bulk DNA model estimates; development evidence, no spot DNA or WGD accuracy",
+  "preregistered_before_new_candidate_evaluation": true
+}

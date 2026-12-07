@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "image": "sha256:42ef34ba60a8450e33cc490c0f6386db68952affb25074183a017acdc57c793e",
+  "timeout_seconds": 600,
+  "scope": "P6 Visium rep1 existing capped input (2000 spots, 6000 genes); calibration references derived from RNA; operational real-input assessment, no independent DNA or WGD accuracy.",
+  "required_tasks": [
+    "cna_profile",
+    "rna_proxy_profile",
+    "published_dna_correlation",
+    "normal_diploid_rmse",
+    "cn_loh",
+    "segmentation_accuracy",
+    "subclone_genomic_profile",
+    "tumor_normal",
+    "subclone_detection_in_slice",
+    "subclone_detection_organ",
+    "clonal_evolution",
+    "cna_resolution",
+    "computational_efficiency"
+  ],
+  "datasets": [
+    {
+      "id": "P6-Visium-capped",
+      "observation": "data/P6_vis_rep1/prepared/manifest.json",
+      "patient_id": "P6",
+      "section_id": "P6_vis_rep1",
+      "evaluations": [
+        {
+          "task": "cna_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "Independent matched FACETS DNA truth has not been acquired for this prepared input."
+        },
+        {
+          "task": "rna_proxy_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No verified matched RNA consensus available for this sample."
+        },
+        {
+          "task": "published_dna_correlation",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "Published DNA tracks from other patients cannot be used as truth for this sample."
+        },
+        {
+          "task": "normal_diploid_rmse",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "This tissue is not a verified independent normal control with matched DNA."
+        },
+        {
+          "task": "cn_loh",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "Current relative-only candidate contract has no allele-specific CN-LOH output."
+        },
+        {
+          "task": "segmentation_accuracy",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No independently verified matched truth acquired for this dataset/task. Candidate output exporters exist, but cannot substitute for truth."
+        },
+        {
+          "task": "subclone_genomic_profile",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No independently verified matched truth acquired for this dataset/task. Candidate output exporters exist, but cannot substitute for truth."
+        },
+        {
+          "task": "tumor_normal",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No independently verified matched truth acquired for this dataset/task. Candidate output exporters exist, but cannot substitute for truth."
+        },
+        {
+          "task": "subclone_detection_in_slice",
+          "unavailable_kind": "blocked",
+          "unavailable_reason": "No independently verified matched truth acquired for this dataset/task. Candidate output exporters exist, but cannot substitute for truth."
+        },
+        {
+          "task": "subclone_detection_organ",
+          "unavailable_kind": "unsupported",
+          "unavailable_reason": "This configured input contains one section; organ-level clone consistency requires a matched multi-section panel."
+        },
+        {
+          "task": "clonal_evolution"
+        },
+        {
+          "task": "cna_resolution"
+        },
+        {
+          "task": "computational_efficiency"
+        }
+      ]
+    }
+  ]
+}

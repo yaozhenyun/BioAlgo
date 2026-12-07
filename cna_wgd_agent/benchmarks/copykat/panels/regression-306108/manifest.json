@@ -1,0 +1,10 @@
+{
+  "kind": "bioalgo_frozen_asset_v1",
+  "asset_type": "panel",
+  "source_manifest_sha256": "08e843c18e43054f22fc5542fe24c83cb3c6ae0e5d8d869fdcb16c5eb26acb5e",
+  "relocations": {
+    "/mnt/d/BioAlgo/cna_wgd_agent/runs/autonomous-copykat-20260926-a1/stages/round-035-qualification-panel/attempt-000/panel": "benchmarks/copykat/panels/regression-306108",
+    "/mnt/d/BioAlgo/cna_wgd_agent": "."
+  },
+  "policy": "Immutable input. Preserve original evidence bytes; resolve declared paths at read time."
+}

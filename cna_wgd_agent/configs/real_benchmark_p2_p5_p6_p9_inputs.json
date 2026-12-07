@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "image": "sha256:42ef34ba60a8450e33cc490c0f6386db68952affb25074183a017acdc57c793e",
+  "timeout_seconds": 600,
+  "scope": "Four public development patients, equal section profiles then equal patient weighting. P2/P5/P9 FACETS remain provisional. All CopyKAT-retained tissue fixed before candidate evaluation. No prediction-derived tumor filtering, unseen-patient, spot DNA, absolute-copy or WGD truth claim.",
+  "required_tasks": [
+    "computational_efficiency",
+    "cna_resolution"
+  ],
+  "datasets": [
+    {
+      "id": "P2_ST_rep1_full",
+      "patient_id": "P2",
+      "section_id": "P2_ST_rep1",
+      "observation": "data/st_cnabench/observations/P2_ST_rep1_full/manifest.json",
+      "evaluations": [
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "cna_resolution"
+        }
+      ]
+    },
+    {
+      "id": "P2_ST_rep2_full",
+      "patient_id": "P2",
+      "section_id": "P2_ST_rep2",
+      "observation": "data/st_cnabench/observations/P2_ST_rep2_full/manifest.json",
+      "evaluations": [
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "cna_resolution"
+        }
+      ]
+    },
+    {
+      "id": "P2_ST_rep3_full",
+      "patient_id": "P2",
+      "section_id": "P2_ST_rep3",
+      "observation": "data/st_cnabench/observations/P2_ST_rep3_full/manifest.json",
+      "evaluations": [
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "cna_resolution"
+        }
+      ]
+    },
+    {
+      "id": "P5_ST_rep1_full",
+      "patient_id": "P5",
+      "section_id": "P5_ST_rep1",
+      "observation": "data/st_cnabench/observations/P5_ST_rep1_full/manifest.json",
+      "evaluations": [
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "cna_resolution"
+        }
+      ]
+    },
+    {
+      "id": "P5_ST_rep2_full",
+      "patient_id": "P5",
+      "section_id": "P5_ST_rep2",
+      "observation": "data/st_cnabench/observations/P5_ST_rep2_full/manifest.json",
+      "evaluations": [
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "cna_resolution"
+        }
+      ]
+    },
+    {
+      "id": "P5_ST_rep3_full",
+      "patient_id": "P5",
+      "section_id": "P5_ST_rep3",
+      "observation": "data/st_cnabench/observations/P5_ST_rep3_full/manifest.json",
+      "evaluations": [
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "cna_resolution"
+        }
+      ]
+    },
+    {
+      "id": "P6-Visium-full",
+      "patient_id": "P6",
+      "section_id": "P6_vis_rep1",
+      "observation": "data/st_cnabench/observations/P6_vis_rep1_full/manifest.json",
+      "evaluations": [
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "cna_resolution"
+        }
+      ]
+    },
+    {
+      "id": "P9_ST_rep1_full",
+      "patient_id": "P9",
+      "section_id": "P9_ST_rep1",
+      "observation": "data/st_cnabench/observations/P9_ST_rep1_full/manifest.json",
+      "evaluations": [
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "cna_resolution"
+        }
+      ]
+    },
+    {
+      "id": "P9_ST_rep2_full",
+      "patient_id": "P9",
+      "section_id": "P9_ST_rep2",
+      "observation": "data/st_cnabench/observations/P9_ST_rep2_full/manifest.json",
+      "evaluations": [
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "cna_resolution"
+        }
+      ]
+    },
+    {
+      "id": "P9_ST_rep3_full",
+      "patient_id": "P9",
+      "section_id": "P9_ST_rep3",
+      "observation": "data/st_cnabench/observations/P9_ST_rep3_full/manifest.json",
+      "evaluations": [
+        {
+          "task": "computational_efficiency"
+        },
+        {
+          "task": "cna_resolution"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "bioalgo.engineering_limits": {
+    "file": "cna_wgd_agent/src/bioalgo/engineering_limits.py",
+    "sha256": "114e0170761eafed2a832ae902d9848073263ecac102c8da3e7da21e2655df58",
+    "source_sha256": "114e0170761eafed2a832ae902d9848073263ecac102c8da3e7da21e2655df58"
+  },
+  "bioalgo.contracts": {
+    "file": "cna_wgd_agent/src/bioalgo/contracts.py",
+    "sha256": "ceaf081e8443dd32255d558f188f3a612ec1e3d207c9d32874cef809aea62627",
+    "source_sha256": "ceaf081e8443dd32255d558f188f3a612ec1e3d207c9d32874cef809aea62627"
+  },
+  "bioalgo.artifact_storage": {
+    "file": "cna_wgd_agent/src/bioalgo/artifact_storage.py",
+    "sha256": "86f64b5edf9e97bc60b52956ed37ffdb81be59e2ff768964029833318f4157cc",
+    "source_sha256": "86f64b5edf9e97bc60b52956ed37ffdb81be59e2ff768964029833318f4157cc"
+  },
+  "bioalgo.wgd_simulation": {
+    "file": "cna_wgd_agent/src/bioalgo/wgd_simulation.py",
+    "sha256": "504f783b4963dec68059768b7ae755d25a47c97e060b15a10c5dd62fa81a575a",
+    "source_sha256": "504f783b4963dec68059768b7ae755d25a47c97e060b15a10c5dd62fa81a575a"
+  },
+  "bioalgo.wgd_task": {
+    "file": "cna_wgd_agent/src/bioalgo/wgd_task.py",
+    "sha256": "2f3238fd83404c9cc23ed3ae7d81ff2d38f441485bc4a0062d355124b069a1da",
+    "source_sha256": "2f3238fd83404c9cc23ed3ae7d81ff2d38f441485bc4a0062d355124b069a1da"
+  },
+  "bioalgo.evaluators": {
+    "file": "cna_wgd_agent/src/bioalgo/evaluators.py",
+    "sha256": "bb074037bdd2c13c334590df2f6ec4095272c5a92b46739bb777f417ad5dd441",
+    "source_sha256": "bb074037bdd2c13c334590df2f6ec4095272c5a92b46739bb777f417ad5dd441"
+  },
+  "bioalgo.submission_diagnostics": {
+    "file": "cna_wgd_agent/src/bioalgo/submission_diagnostics.py",
+    "sha256": "6e8a8084c9034bcf5e9c01179c049731ab7853991bdd86cce219373daf8ce998",
+    "source_sha256": "6e8a8084c9034bcf5e9c01179c049731ab7853991bdd86cce219373daf8ce998"
+  },
+  "bioalgo.campaign_limits": {
+    "file": "cna_wgd_agent/src/bioalgo/campaign_limits.py",
+    "sha256": "aea957f788040a16885e20623b946c43ede2631407c9f7bef32541808a09e9c3",
+    "source_sha256": "aea957f788040a16885e20623b946c43ede2631407c9f7bef32541808a09e9c3"
+  },
+  "bioalgo.worker_context": {
+    "file": "cna_wgd_agent/src/bioalgo/worker_context.py",
+    "sha256": "cee17de24083758baf47cdf1cf0991b8d985687b8cd53f1e79494a58e186c162",
+    "source_sha256": "cee17de24083758baf47cdf1cf0991b8d985687b8cd53f1e79494a58e186c162"
+  },
+  "bioalgo.reader_history": {
+    "file": "cna_wgd_agent/src/bioalgo/reader_history.py",
+    "sha256": "719136ac099e663ff9261508fefc9d03911214797da92fc1a22a591003ce9145",
+    "source_sha256": "719136ac099e663ff9261508fefc9d03911214797da92fc1a22a591003ce9145"
+  },
+  "bioalgo.design_submission": {
+    "file": "cna_wgd_agent/src/bioalgo/design_submission.py",
+    "sha256": "f382a63a2473869a5d1b7332eeee5e5adf53f01fe8d0319e7de9e6cd1c184296",
+    "source_sha256": "f382a63a2473869a5d1b7332eeee5e5adf53f01fe8d0319e7de9e6cd1c184296"
+  },
+  "bioalgo.research_submission": {
+    "file": "cna_wgd_agent/src/bioalgo/research_submission.py",
+    "sha256": "f8bb00c7c2c7d747113060098e37565f83d25b93c254acd0c3f351986ba98838",
+    "source_sha256": "f8bb00c7c2c7d747113060098e37565f83d25b93c254acd0c3f351986ba98838"
+  },
+  "bioalgo.experiment_manager": {
+    "file": "cna_wgd_agent/src/bioalgo/experiment_manager.py",
+    "sha256": "317f3d9aa6021abcd9e7b84299695b61f03105b56881ceca24335eb919c107fa",
+    "source_sha256": "317f3d9aa6021abcd9e7b84299695b61f03105b56881ceca24335eb919c107fa"
+  },
+  "bioalgo.research_handoff": {
+    "file": "cna_wgd_agent/src/bioalgo/research_handoff.py",
+    "sha256": "1c6b10354b52c8b9c7c1f9d0f5bf004cd82cdccc7389557f62d7d63138103556",
+    "source_sha256": "1c6b10354b52c8b9c7c1f9d0f5bf004cd82cdccc7389557f62d7d63138103556"
+  },
+  "bioalgo.design_revision_context": {
+    "file": "cna_wgd_agent/src/bioalgo/design_revision_context.py",
+    "sha256": "712e0df059c7265ccd3d298fb932195752a784c4b07e21c88db92b9354432f7d",
+    "source_sha256": "712e0df059c7265ccd3d298fb932195752a784c4b07e21c88db92b9354432f7d"
+  },
+  "bioalgo.candidate_submission": {
+    "file": "cna_wgd_agent/src/bioalgo/candidate_submission.py",
+    "sha256": "19953a5de1c4fa5dfe97bea6b53abddb6349a004871c4987c3899a9a8bf14520",
+    "source_sha256": "19953a5de1c4fa5dfe97bea6b53abddb6349a004871c4987c3899a9a8bf14520"
+  },
+  "bioalgo.autonomous": {
+    "file": "cna_wgd_agent/src/bioalgo/autonomous.py",
+    "sha256": "8c7fc0db96a1c4b7f0c7b3035dd5c4c1e126dcfb6ea27c55a5f4f4380eb268b5",
+    "source_sha256": "8c7fc0db96a1c4b7f0c7b3035dd5c4c1e126dcfb6ea27c55a5f4f4380eb268b5"
+  },
+  "bioalgo.workers": {
+    "file": "cna_wgd_agent/src/bioalgo/workers.py",
+    "sha256": "1d62e543efd30ee013aa30f4f6ffdfa219b3b9417467b34207d2d28ba2e0f74f",
+    "source_sha256": "1d62e543efd30ee013aa30f4f6ffdfa219b3b9417467b34207d2d28ba2e0f74f"
+  },
+  "bioalgo.live": {
+    "file": "cna_wgd_agent/src/bioalgo/live.py",
+    "sha256": "7dbb75d2a55233db1b7bf6d5cb7e54ab43cc7c005377b6bf489850fc55ad975e",
+    "source_sha256": "7dbb75d2a55233db1b7bf6d5cb7e54ab43cc7c005377b6bf489850fc55ad975e"
+  },
+  "bioalgo.autonomous_release": {
+    "file": "cna_wgd_agent/src/bioalgo/autonomous_release.py",
+    "sha256": "00e9c6a478ef9779a701aa4bbc0d6b738030f965c0cb50f44459c23a4305973e",
+    "source_sha256": "00e9c6a478ef9779a701aa4bbc0d6b738030f965c0cb50f44459c23a4305973e"
+  },
+  "bioalgo.source_probe": {
+    "file": "cna_wgd_agent/src/bioalgo/source_probe.py",
+    "sha256": "3fc8df790c6640d3ca2362aff3923e26d0e5ca7d0092ea639ee2e89f048c493c",
+    "source_sha256": "3fc8df790c6640d3ca2362aff3923e26d0e5ca7d0092ea639ee2e89f048c493c"
+  },
+  "bioalgo.copykat_release": {
+    "file": "cna_wgd_agent/src/bioalgo/copykat_release.py",
+    "sha256": "3a73e2cfee8da459c808f1da959cd5523cade51fb472995a42005c3c710aa43b",
+    "source_sha256": "3a73e2cfee8da459c808f1da959cd5523cade51fb472995a42005c3c710aa43b"
+  },
+  "bioalgo.campaign_planning": {
+    "file": "cna_wgd_agent/src/bioalgo/campaign_planning.py",
+    "sha256": "bb1fd1a1214cc040ea4db6f2df5b4dcad574345496e0bdc4bbe7e48b3db5ebd0",
+    "source_sha256": "bb1fd1a1214cc040ea4db6f2df5b4dcad574345496e0bdc4bbe7e48b3db5ebd0"
+  },
+  "bioalgo.round_visualization": {
+    "file": "cna_wgd_agent/src/bioalgo/round_visualization.py",
+    "sha256": "444c6f5f7cba2f58072c4a5c693244ec7adc9ca26ffa8fe2166cb5f398ad1351",
+    "source_sha256": "444c6f5f7cba2f58072c4a5c693244ec7adc9ca26ffa8fe2166cb5f398ad1351"
+  },
+  "bioalgo.analyst_vision": {
+    "file": "cna_wgd_agent/src/bioalgo/analyst_vision.py",
+    "sha256": "c04bf826d72641081223ff229bf53c79523406cc0e90b2806e117684fa23bbee",
+    "source_sha256": "c04bf826d72641081223ff229bf53c79523406cc0e90b2806e117684fa23bbee"
+  },
+  "bioalgo.knowledge_store": {
+    "file": "cna_wgd_agent/src/bioalgo/knowledge_store.py",
+    "sha256": "c55167e2ff301040966668ba9305154c64bd463ba916d37a2adef3b0571a74f8",
+    "source_sha256": "c55167e2ff301040966668ba9305154c64bd463ba916d37a2adef3b0571a74f8"
+  },
+  "bioalgo.research_workflow": {
+    "file": "cna_wgd_agent/src/bioalgo/research_workflow.py",
+    "sha256": "9deae5c7bde42887b9209d40c6092b1aa9c68aa71fc5ce05b1805b3d1cebbc8d",
+    "source_sha256": "9deae5c7bde42887b9209d40c6092b1aa9c68aa71fc5ce05b1805b3d1cebbc8d"
+  },
+  "bioalgo.denovo_campaign": {
+    "file": "cna_wgd_agent/src/bioalgo/denovo_campaign.py",
+    "sha256": "3839c5abd93b8a92b87218f64b1cc7c4a8fdd6759010cb899a8cc2582cee72ee",
+    "source_sha256": "3839c5abd93b8a92b87218f64b1cc7c4a8fdd6759010cb899a8cc2582cee72ee"
+  },
+  "bioalgo.copykat_campaign": {
+    "file": "runtime/active/workflow/copykat_campaign.py",
+    "sha256": "7cf27f5080548742b917667322cd5bc784cd06a9e023b0172b15f7873c99e50c",
+    "source_sha256": "7cf27f5080548742b917667322cd5bc784cd06a9e023b0172b15f7873c99e50c"
+  },
+  "bioalgo.planning_evidence": {
+    "file": "cna_wgd_agent/src/bioalgo/planning_evidence.py",
+    "sha256": "2628a4e88a4e62c81adf42a3ee40e845a0461fbbff00c5a406ae45d790ea7330",
+    "source_sha256": "2628a4e88a4e62c81adf42a3ee40e845a0461fbbff00c5a406ae45d790ea7330"
+  },
+  "bioalgo.review_evidence": {
+    "file": "cna_wgd_agent/src/bioalgo/review_evidence.py",
+    "sha256": "a5d3974aa615bba02e48632613583f94be74194b23a3922d8a593b44ac9803b6",
+    "source_sha256": "a5d3974aa615bba02e48632613583f94be74194b23a3922d8a593b44ac9803b6"
+  },
+  "bioalgo.review_schema": {
+    "file": "cna_wgd_agent/src/bioalgo/review_schema.py",
+    "sha256": "d7e5ce7d2108196ff69b97f2224febb6baea96299ec65a440e8be4771e906c62",
+    "source_sha256": "d7e5ce7d2108196ff69b97f2224febb6baea96299ec65a440e8be4771e906c62"
+  },
+  "bioalgo.design_review": {
+    "file": "cna_wgd_agent/src/bioalgo/design_review.py",
+    "sha256": "8d29d03f9fb926dfc024ace2a2fce33b91dbf1a4dc7b552a802f1d49a8490a0f",
+    "source_sha256": "8d29d03f9fb926dfc024ace2a2fce33b91dbf1a4dc7b552a802f1d49a8490a0f"
+  },
+  "bioalgo.worker_documents": {
+    "file": "cna_wgd_agent/src/bioalgo/worker_documents.py",
+    "sha256": "5219b8155eb50de53a1bd4884650dd9d98e129ecccf05c1b9da94718eb41ad4b",
+    "source_sha256": "5219b8155eb50de53a1bd4884650dd9d98e129ecccf05c1b9da94718eb41ad4b"
+  },
+  "bioalgo.literature_catalog": {
+    "file": "cna_wgd_agent/src/bioalgo/literature_catalog.py",
+    "sha256": "3e117318bac360fbc24524ad343b8b63aa5ebed0c60ee01559cd8b1e6a63bc57",
+    "source_sha256": "3e117318bac360fbc24524ad343b8b63aa5ebed0c60ee01559cd8b1e6a63bc57"
+  },
+  "bioalgo.review_history": {
+    "file": "cna_wgd_agent/src/bioalgo/review_history.py",
+    "sha256": "14992babc7ee1ce0df646152a436b1a3ecc42eb67638de6bf510bb5717f9cdcd",
+    "source_sha256": "14992babc7ee1ce0df646152a436b1a3ecc42eb67638de6bf510bb5717f9cdcd"
+  },
+  "bioalgo.development_blocker": {
+    "file": "cna_wgd_agent/src/bioalgo/development_blocker.py",
+    "sha256": "0f3f21f3c91ab8defbdd2ee60dc68c986c79cedeb4009200e795fe29f06a477a",
+    "source_sha256": "0f3f21f3c91ab8defbdd2ee60dc68c986c79cedeb4009200e795fe29f06a477a"
+  },
+  "bioalgo.fixed_evaluation": {
+    "file": "cna_wgd_agent/src/bioalgo/fixed_evaluation.py",
+    "sha256": "e91de976ad3ca470e2a7281348fe116cd6c8f0e31bff59af86d36bc215be5ff4",
+    "source_sha256": "e91de976ad3ca470e2a7281348fe116cd6c8f0e31bff59af86d36bc215be5ff4"
+  },
+  "bioalgo.campaign_evidence": {
+    "file": "cna_wgd_agent/src/bioalgo/campaign_evidence.py",
+    "sha256": "e82f50ddd1522c3108420650dc1199f557e917140348b271c9f6398a93e98799",
+    "source_sha256": "e82f50ddd1522c3108420650dc1199f557e917140348b271c9f6398a93e98799"
+  },
+  "bioalgo.execution_diagnostics": {
+    "file": "cna_wgd_agent/src/bioalgo/execution_diagnostics.py",
+    "sha256": "d8e96b07110f09f137fc7f2fc78e108ef1150f919af887d65f24c9c651089818",
+    "source_sha256": "d8e96b07110f09f137fc7f2fc78e108ef1150f919af887d65f24c9c651089818"
+  },
+  "bioalgo.copykat_multimodal_release": {
+    "file": "cna_wgd_agent/src/bioalgo/copykat_multimodal_release.py",
+    "sha256": "6747924752e63acacf047862fef650807a9f0dfad0977b785398847c3ad7457f",
+    "source_sha256": "6747924752e63acacf047862fef650807a9f0dfad0977b785398847c3ad7457f"
+  },
+  "bioalgo.copykat_release_scope": {
+    "file": "cna_wgd_agent/src/bioalgo/copykat_release_scope.py",
+    "sha256": "1827413784e82ec8052c91902c27d4b5541552b4fc66d37286a49dd52f60e98e",
+    "source_sha256": "1827413784e82ec8052c91902c27d4b5541552b4fc66d37286a49dd52f60e98e"
+  },
+  "bioalgo.step_diagnostics": {
+    "file": "cna_wgd_agent/src/bioalgo/step_diagnostics.py",
+    "sha256": "50f92759b89867cfe14aeef5c612a63b2f6ca9ae91ca85bfa93aa6b4e55a11bf",
+    "source_sha256": "50f92759b89867cfe14aeef5c612a63b2f6ca9ae91ca85bfa93aa6b4e55a11bf"
+  },
+  "bioalgo.prepared_inputs": {
+    "file": "cna_wgd_agent/src/bioalgo/prepared_inputs.py",
+    "sha256": "94d461f4b82a8011d2cb1433e8731aed18c9ccbeb790cc641137ca68c16e5188",
+    "source_sha256": "94d461f4b82a8011d2cb1433e8731aed18c9ccbeb790cc641137ca68c16e5188"
+  },
+  "bioalgo.copykat_cohort": {
+    "file": "cna_wgd_agent/src/bioalgo/copykat_cohort.py",
+    "sha256": "98e13b8f9b09d6d0e28915009a055314bece5679810869720833311b80ac4ad0",
+    "source_sha256": "98e13b8f9b09d6d0e28915009a055314bece5679810869720833311b80ac4ad0"
+  },
+  "bioalgo.round_retention": {
+    "file": "cna_wgd_agent/src/bioalgo/round_retention.py",
+    "sha256": "8b90735ae6b525184c31ac263b1184a45337986967dbea52ef4fa7e1aae3a310",
+    "source_sha256": "8b90735ae6b525184c31ac263b1184a45337986967dbea52ef4fa7e1aae3a310"
+  },
+  "bioalgo.copykat_capabilities": {
+    "file": "cna_wgd_agent/src/bioalgo/copykat_capabilities.py",
+    "sha256": "276797cbf50d94ffba45ac1ddddf26b2ce867786635f9a523591974da53f6b6e",
+    "source_sha256": "276797cbf50d94ffba45ac1ddddf26b2ce867786635f9a523591974da53f6b6e"
+  },
+  "bioalgo.review_input_domain": {
+    "file": "cna_wgd_agent/src/bioalgo/review_input_domain.py",
+    "sha256": "b379c92c6777e9c5f04a07c754f0e8bf966fadf92572ab5ce5f543388e08b983",
+    "source_sha256": "b379c92c6777e9c5f04a07c754f0e8bf966fadf92572ab5ce5f543388e08b983"
+  },
+  "bioalgo.real_benchmark": {
+    "file": "cna_wgd_agent/src/bioalgo/real_benchmark.py",
+    "sha256": "4d46bb011c5ffebe1af1157ffda72e303a916dea89508f299306927ef29778bc",
+    "source_sha256": "4d46bb011c5ffebe1af1157ffda72e303a916dea89508f299306927ef29778bc"
+  },
+  "bioalgo.supplemental_real": {
+    "file": "cna_wgd_agent/src/bioalgo/supplemental_real.py",
+    "sha256": "dc7dc121ab8ead5ab73044a58571a297d3ef88e822c2239f651978c17107592b",
+    "source_sha256": "dc7dc121ab8ead5ab73044a58571a297d3ef88e822c2239f651978c17107592b"
+  },
+  "bioalgo.paired_image_predictions": {
+    "file": "cna_wgd_agent/src/bioalgo/paired_image_predictions.py",
+    "sha256": "3ff99ba8dd372d6480a88b38d06b597bb5f82d02fbaa790a1d1489df34d5aea7",
+    "source_sha256": "3ff99ba8dd372d6480a88b38d06b597bb5f82d02fbaa790a1d1489df34d5aea7"
+  },
+  "bioalgo.copykat_multimodal_runtime": {
+    "file": "cna_wgd_agent/src/bioalgo/copykat_multimodal_runtime.py",
+    "sha256": "95cbb743d9423efd86b802331b67ff04d82c6e0297a8b136b2b41ba7955d7ec7",
+    "source_sha256": "95cbb743d9423efd86b802331b67ff04d82c6e0297a8b136b2b41ba7955d7ec7"
+  },
+  "bioalgo.copykat_multimodal": {
+    "file": "cna_wgd_agent/src/bioalgo/copykat_multimodal.py",
+    "sha256": "a2ad931f9a1aec5c695e0d0c0a037470164e9d47fb6e71683130c0e0a2a31ade",
+    "source_sha256": "a2ad931f9a1aec5c695e0d0c0a037470164e9d47fb6e71683130c0e0a2a31ade"
+  },
+  "bioalgo.analysis_change_facts": {
+    "file": "cna_wgd_agent/src/bioalgo/analysis_change_facts.py",
+    "sha256": "fdb60346b22b6686df36fe854e5c3de56a3e637c3b559f9ea1902e0839997cc0",
+    "source_sha256": "fdb60346b22b6686df36fe854e5c3de56a3e637c3b559f9ea1902e0839997cc0"
+  },
+  "bioalgo.subclone_partition": {
+    "file": "cna_wgd_agent/src/bioalgo/subclone_partition.py",
+    "sha256": "04980c77818d4cc3ed518334880c075e11c86c5d973e567561b76a9f290718c0",
+    "source_sha256": "04980c77818d4cc3ed518334880c075e11c86c5d973e567561b76a9f290718c0"
+  },
+  "bioalgo.clone_split_probe": {
+    "file": "cna_wgd_agent/src/bioalgo/clone_split_probe.py",
+    "sha256": "5cb0c3cb50bec52b458eed17dd1f6aceeb455f7c6986dd36f611f1557cc84e0e",
+    "source_sha256": "5cb0c3cb50bec52b458eed17dd1f6aceeb455f7c6986dd36f611f1557cc84e0e"
+  },
+  "bioalgo.development_branches": {
+    "file": "cna_wgd_agent/src/bioalgo/development_branches.py",
+    "sha256": "80d500389186d2ec42d5ff39f39afc959ec03c04337c7c8594326aea05721fc0",
+    "source_sha256": "80d500389186d2ec42d5ff39f39afc959ec03c04337c7c8594326aea05721fc0"
+  },
+  "bioalgo.planning_reader": {
+    "file": "cna_wgd_agent/src/bioalgo/planning_reader.py",
+    "sha256": "cfe000bb2e2bf48d85f5bdaaed475ac3b51ec7aa580777fae5653cac8e058127",
+    "source_sha256": "cfe000bb2e2bf48d85f5bdaaed475ac3b51ec7aa580777fae5653cac8e058127"
+  },
+  "bioalgo.review_repair": {
+    "file": "cna_wgd_agent/src/bioalgo/review_repair.py",
+    "sha256": "04ba1bfb5404968dd5e417b95efec97ef5c8e8035bf9e1e4a0eb7ac9722da9ec",
+    "source_sha256": "04ba1bfb5404968dd5e417b95efec97ef5c8e8035bf9e1e4a0eb7ac9722da9ec"
+  },
+  "bioalgo.partition_pilot": {
+    "file": "runtime/active/workflow/partition_pilot.py",
+    "sha256": "a193c377380a21ec199e86f44245e808db2dda38525bd106d0927110df319000",
+    "source_sha256": "a193c377380a21ec199e86f44245e808db2dda38525bd106d0927110df319000"
+  },
+  "bioalgo.partition_specialist": {
+    "file": "runtime/active/workflow/partition_specialist.py",
+    "sha256": "f71e392fac823e580749b5d9d3981059a1f348e21a2ddce3618a2703cd3599f2",
+    "source_sha256": "f71e392fac823e580749b5d9d3981059a1f348e21a2ddce3618a2703cd3599f2"
+  },
+  "bioalgo.role_budget": {
+    "file": "cna_wgd_agent/src/bioalgo/role_budget.py",
+    "sha256": "4cf7edfb6fa6dad8581733404c9325532c3bfe4fe17e3961ffcb46b6b86d3dd1",
+    "source_sha256": "4cf7edfb6fa6dad8581733404c9325532c3bfe4fe17e3961ffcb46b6b86d3dd1"
+  },
+  "bioalgo.response_stream": {
+    "file": "cna_wgd_agent/src/bioalgo/response_stream.py",
+    "sha256": "5de08881d506ab5de6b17ba88c80a60b89f8f1a2d4f0ee72ec9b7b82a302e0e5",
+    "source_sha256": "5de08881d506ab5de6b17ba88c80a60b89f8f1a2d4f0ee72ec9b7b82a302e0e5"
+  },
+  "bioalgo.provider": {
+    "file": "cna_wgd_agent/src/bioalgo/provider.py",
+    "sha256": "8c34957f1066f40989caf37d4c8948d404805dd17a6fb68cb139bb1c0c6aa9d4",
+    "source_sha256": "8c34957f1066f40989caf37d4c8948d404805dd17a6fb68cb139bb1c0c6aa9d4"
+  }
+}

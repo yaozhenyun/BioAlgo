@@ -1,0 +1,9 @@
+# How a BioAlgo round works
+
+1. **Prepare a route.** The parent route receives a recorded parent candidate and its development evidence. The de novo route receives the research task and its allowed input contract. Each route tracks its own proposals and artifacts.
+2. **Design and review.** The research and planning workers use a literature catalog and development feedback. The developer submits executable candidate code. The reviewer checks its data access, supported invocation and implementation against the proposal. The controller records source identities.
+3. **Execute.** The evaluator prepares a blinded observation for the candidate and runs it in an isolated environment. Optional inputs include supplied normal-reference spots and aligned H&E images. Ground truth, frozen comparator outputs and independent qualification data stay in the evaluator.
+4. **Measure.** Simulation, real-data and subclone/WGD evaluators read the saved outputs. The code reports missing outputs, negative-control calls, and errors separately from scientific failures. Candidate selection uses development evidence.
+5. **Inspect and revise.** The analyst produces measurements, figures and feedback for the next decision. The Studio reader exposes the evidence associated with a run and candidate. A paused invocation retains its identity so a transport recovery can resume the same work.
+
+The module names are directly searchable in [the Python package](../cna_wgd_agent/src/bioalgo). Start with `copykat_campaign.py` and `denovo_campaign.py` for the two routes, `partition_specialist.py` for model-authored grouping programs, `evaluators.py` for measurement and `round_visualization.py` for figures. The desktop renderer loads its data through the restricted preload and SSH bridges. [Studio source](../studio/src)

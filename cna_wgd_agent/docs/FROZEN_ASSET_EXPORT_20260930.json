@@ -1,0 +1,47 @@
+{
+  "status": "exported_and_verified",
+  "exports": [
+    {
+      "source": "runs/copykat-autonomy-preparation-20260925/development",
+      "destination": "benchmarks/copykat/panels/development-206003",
+      "source_manifest_sha256": "8816d584c805d232d92a94844e860d347a0e0f5cb07386cbebc15384a9e6198f"
+    },
+    {
+      "source": "runs/autonomous-copykat-20260926-a1/stages/round-028-qualification-panel/attempt-000/panel",
+      "destination": "benchmarks/copykat/panels/regression-306007",
+      "source_manifest_sha256": "a356cb934c2820d515997c0195bcf2413e1017a20bce01f47e3a522c95a78430"
+    },
+    {
+      "source": "runs/autonomous-copykat-20260926-a1/stages/round-035-qualification-panel/attempt-000/panel",
+      "destination": "benchmarks/copykat/panels/regression-306108",
+      "source_manifest_sha256": "08e843c18e43054f22fc5542fe24c83cb3c6ae0e5d8d869fdcb16c5eb26acb5e"
+    },
+    {
+      "source": "runs/copykat-autonomy-preflight-20260925/real-comparator/native",
+      "destination": "baselines/copykat/p6/native",
+      "source_manifest_sha256": "ae9178dd54560a3d1525163d7a01d59775b45fa45991b8b1189d88d1b1ad18b7"
+    },
+    {
+      "source": "runs/copykat-autonomy-preflight-20260925/real-comparator/domain",
+      "destination": "baselines/copykat/p6/domain",
+      "source_manifest_sha256": "682d4f337c0043d3d1362a10b80fe1d04b8e719435d4eac4bd6dbe2cedad5882"
+    },
+    {
+      "source": "runs/copykat-research-20260927-a9",
+      "destination": "sources/research/copykat-20260927-a9",
+      "source_manifest_sha256": "573c56c341fe404303bca224ef6ea462edcdc416d0aa9404a2208aa06a2caaaa"
+    }
+  ],
+  "storage": {
+    "linked_bytes": 18773301380,
+    "linked_files": 404,
+    "copied_bytes": 139523795,
+    "copied_files": 1417
+  },
+  "source_runs_modified": false,
+  "model_requests": 0,
+  "baseline_reruns": 0,
+  "verification_report": "docs/FROZEN_ASSET_READINESS_20260930.json",
+  "historical_source_manifests_unchanged": 6,
+  "targeted_tests_passed": 66
+}

@@ -1,0 +1,11 @@
+name: offline-smoke
+mode: offline
+seeds: [137, 281]
+methods: [rna, spatial, morphology]
+study_status: provisional_engineering
+budgets:
+  max_active_tasks: 8
+  max_concurrent_workers: 2
+  max_model_requests: 0
+  max_repair_attempts: 0
+  max_replanning_rounds: 0

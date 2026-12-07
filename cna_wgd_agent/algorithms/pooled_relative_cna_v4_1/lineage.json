@@ -1,0 +1,14 @@
+{
+  "origin": "runtime_api_generated_with_engineering_repairs",
+  "predecessor": "/mnt/d/BioAlgo/cna_wgd_agent/runs/relative-refinement-20260922-v4/workers/session_d07c008fcf874a2889279c81081d7862/candidate.py",
+  "predecessor_sha256": "ddd7533f4eaa068f45505d5f016c8755416a7c698398312b98528bf0a2cbf4e5",
+  "code_sha256": "da0e16c623ad0f753753443e83f223a68469538b46cf71be59074244c7818690",
+  "changes": [
+    "Remove malformed duplicated trailing code",
+    "Abstain when supplied references are absent",
+    "Exclude masked target entries from callability",
+    "Allow zero observed counts with nonempty expected exposure",
+    "Omit uncalibrated optional tumor probabilities"
+  ],
+  "evaluation_feedback_used": false
+}

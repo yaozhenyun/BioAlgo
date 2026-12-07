@@ -1,0 +1,52 @@
+# New generated candidates use compact genomic bins; historical seeds retain their declared contract.
+output_resolution: bin
+genes_per_bin: 25
+name: autonomous-copykat-relative-cna
+mode: copykat_autonomous
+execution_backend: container
+allow_local_execution: false
+# Immutable inputs are independent of historical runs; see docs/PROJECT_LAYOUT.md.
+development_panel: benchmarks/copykat/panels/development-206003/manifest.json
+regression_panels:
+  - benchmarks/copykat/panels/regression-306007/manifest.json
+  - benchmarks/copykat/panels/regression-306108/manifest.json
+lessons_file: docs/COPYKAT_CAMPAIGN_LESSONS_20260927_A3.md
+qualification_seed: 406007
+real_domain: baselines/copykat/p6/domain/manifest.json
+real_protocol: configs/real_benchmark_p6_full_dna.json
+profile: data/simulation_reference_kidney/profile-v2
+research_package: sources/research/copykat-20260927-a9/manifest.json
+candidate_image: sha256:42ef34ba60a8450e33cc490c0f6386db68952affb25074183a017acdc57c793e
+candidate_timeout_seconds: 600
+max_rounds: 5
+resolved_search_merit_version: shared-observations-once-v2
+model_submission_attempts: 2
+review_repair_attempts: 1
+proposal_revision_attempts: 1
+consecutive_generation_failure_limit: 2
+round_timeout_seconds: 3600
+seed_timeout_seconds: 3600
+qualification_timeout_seconds: 14400
+role_budgets:
+  researcher: {max_requests: 4, timeout_seconds: 300}
+  experiment_manager: {max_requests: 8, timeout_seconds: 300}
+  developer: {max_requests: 24, timeout_seconds: 900}
+  code_reviewer: {max_requests: 12, timeout_seconds: 600}
+  performance_analyst: {max_requests: 12, timeout_seconds: 600}
+provider:
+  socket_timeout_seconds: 120
+  generation_timeout_seconds: 600
+  max_retries: 1
+  reasoning_effort: low
+  max_output_tokens: 16384
+# Starting candidate, not the comparator. This is the unchanged, still-unqualified
+# candidate selected by re-ranking terminal a2 with shared observations counted
+# once (shared-observations-once-v2). Old a2 round-002 becomes the new seed.
+# It passes all12 simulation advantages but fails P6 AUC. CopyKAT stays fixed.
+seed_candidate:
+  id: prior-20260927-a2-round-002-unqualified
+  code_artifact: algorithms/seeds/20260927-a2-round002/candidate.py
+  code_sha256: 5783358adeb2375ed4ae5c82b16f52ce6597c6052afcb1f7addb1e0d22061aa9
+  origin: runtime_api_generated
+  io_contract: npz_v1
+  arguments: []

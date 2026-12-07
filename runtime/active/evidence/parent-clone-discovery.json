@@ -1,0 +1,1145 @@
+{
+  "version": "event-local-partition-pilot-v1",
+  "scope": "Retrospective development split-only comparator conditional on frozen parent assignments; prior parent used full RNA. Private count panels protect new split choices, not the received parent partition. Neither external Clonalscope nor WGD/qualification was run.",
+  "run_id": "studio-20261201T012232Z-3380ecbf-parent",
+  "candidate_id": "round-001",
+  "source_sha256": "39f32069915dbafd1ac33a9ec21378b0aea69e6da226da394fb52433bedb5f0a",
+  "pilot_source_sha256": "247bf247a4b365303e5c3f255ba62d43733a17d03369af5a28b588659d0c4eb7",
+  "pilot_source": "\"\"\"RNA-only development comparator for adding reproducible local splits to a partition.\n\nThis independent pilot consumes observed counts, assay masks, genomic bin order and a\nstarting partition. Reference selection, CNA output and WGD estimation stay upstream.\nOnly the separate evaluation driver reads evaluator labels. No numeric constant is\nderived from a benchmark clone count, lineage label, event position or truth metric.\n\"\"\"\nimport hashlib\n\nimport numpy as np\nfrom scipy.cluster.hierarchy import cut_tree, linkage\nfrom scipy.special import expit\n\n\ndef count_panels(archive):\n    \"\"\"Thin observed molecules into discovery, selection and confirmation panels.\"\"\"\n    x = archive['counts']\n    mask = archive['count_mask']\n    mapping = archive['gene_to_bin']\n    bins = len(archive['bin_chromosomes'])\n    counts = np.zeros((len(x), bins), dtype=np.int64)\n    support = np.zeros_like(counts, dtype=float)\n    mapped = mapping >= 0\n    sizes = np.bincount(mapping[mapped], minlength=bins)\n    discovery = np.zeros_like(counts)\n    selection = np.zeros_like(counts)\n    for s, sid in enumerate(archive['spot_ids']):\n        good = mapped & mask[s]\n        counts[s] = np.bincount(mapping[good], weights=x[s, good], minlength=bins)\n        support[s] = np.bincount(mapping[good], minlength=bins) / np.maximum(sizes, 1)\n        seed = int.from_bytes(hashlib.sha256(str(sid).encode()).digest()[:8], 'little')\n        rng = np.random.default_rng(seed)\n        discovery[s] = rng.binomial(counts[s], .5)\n        selection[s] = rng.binomial(counts[s] - discovery[s], .5)\n    return discovery, selection, counts - discovery - selection, support\n\n\ndef regions(chromosomes, widths=(2, 4, 8)):\n    \"\"\"Bounded multi-scale proposal grid within contiguous chromosome runs.\"\"\"\n    breaks = np.r_[0, 1 + np.flatnonzero(chromosomes[:-1] != chromosomes[1:]), len(chromosomes)]\n    return [(i, min(i + width, hi)) for width in widths for lo, hi in zip(breaks, breaks[1:])\n            for i in range(lo, hi, width) if min(i + width, hi) - i >= 2]\n\n\ndef summed(a, spans):\n    prefix = np.c_[np.zeros(len(a)), np.cumsum(a, axis=1)]\n    lo, hi = np.asarray(spans).T\n    return prefix[:, hi] - prefix[:, lo]\n\n\ndef component_rates(raw, expected, weights):\n    # Offset model for variable assay coverage; weak count smoothing near rate 1.\n    return (weights @ raw + 4.) / (weights @ expected + 4.)\n\n\ndef fit_move(x, e, windows, wx, we, start):\n    \"\"\"Discover differential regions using discovery molecules and provisional members.\"\"\"\n    left = start.astype(float)\n    if min(left.sum(), len(left) - left.sum()) < 5:\n        return None\n    t1, t0 = left @ wx, (1. - left) @ wx\n    r1 = component_rates(wx, we, left)\n    r0 = component_rates(wx, we, 1. - left)\n    strengths = np.abs(np.log(r1 / r0)) / np.sqrt(1. / (t1 + 4.) + 1. / (t0 + 4.))\n    blocked = np.zeros(x.shape[1], bool)\n    spans = []\n    for idx in np.argsort(-strengths, kind='stable'):\n        lo, hi = windows[idx]\n        if not blocked[lo:hi].any() and strengths[idx] > 0:\n            blocked[lo:hi] = True\n            spans.append((lo, hi))\n        if len(spans) == 4:\n            break\n    if not spans:\n        return None\n    raw, expected = categories(x, e, spans)\n    for _ in range(4):\n        r1 = component_rates(raw, expected, left)\n        r0 = component_rates(raw, expected, 1. - left)\n        log1, log0 = log_probs(expected, r1), log_probs(expected, r0)\n        post = expit(np.sum(raw * (log1 - log0), axis=1))\n        left = .5 * left + .5 * post\n    member = left >= .5\n    if min(member.sum(), (~member).sum()) < 5:\n        return None\n    null = component_rates(raw, expected, np.ones(len(x)))\n    return spans, member, r1, r0, null\n\n\ndef categories(x, e, spans):\n    raw = summed(x, spans)\n    exp = summed(e, spans)\n    return (np.c_[raw, np.maximum(0., x.sum(axis=1) - raw.sum(axis=1))],\n            np.c_[exp, np.maximum(0., e.sum(axis=1) - exp.sum(axis=1))])\n\n\ndef log_probs(exposure, rates):\n    mu = exposure * rates[None, :]\n    return np.log(np.maximum(mu / np.maximum(mu.sum(axis=1, keepdims=True), 1e-15), 1e-15))\n\n\ndef assess(move, counts, exposure):\n    spans, member, r1, r0, null = move\n    raw, e = categories(counts, exposure, spans)\n    # Score all sequenced molecules: outside the proposed regions the two alternatives\n    # use the same conditional profile. The residual category accounts for its mass.\n    la, lb, ln = (log_probs(e, r) for r in (r1, r0, null))\n    gain = (raw * (np.where(member[:, None], la, lb) - ln)).sum(axis=1)\n    r1v = component_rates(raw, e, member.astype(float))\n    r0v = component_rates(raw, e, (~member).astype(float))\n    genomic = slice(0, len(spans))\n    sep = np.log(r1[genomic] / r0[genomic])\n    held = np.log(r1v[genomic] / r0v[genomic])\n    a, b = raw[member].sum(axis=0)[genomic], raw[~member].sum(axis=0)[genomic]\n    observed = ((a >= 4) & (b >= 4) & (sep * held > 0)\n                & (np.abs(held) / np.sqrt(1. / (a + 4.) + 1. / (b + 4.)) >= 1.5))\n    return float(gain.mean()), bool(observed.any())\n\n\ndef starts(wx, we, windows, x, e, chrom):\n    residual = np.log((wx + 4.) / (we + 4.))\n    interval_score = np.quantile(residual, .85, axis=0) - np.quantile(residual, .15, axis=0)\n    for width in (2, 4, 8):\n        idx = [i for i, (lo, hi) in enumerate(windows) if hi - lo == width]\n        for col in sorted(idx, key=lambda i: -interval_score[i])[:3]:\n            yield residual[:, col] > np.median(residual[:, col])\n    for width in (4, 12):\n        blocks = regions(chrom, (width,))\n        if blocks:\n            features = np.log((summed(x, blocks) + 4.) / (summed(e, blocks) + 4.))\n            yield cut_tree(linkage(features, method='ward'), n_clusters=2).ravel().astype(bool)\n\n\ndef local_partitions(archive, initial_labels):\n    \"\"\"Return discovery/selection decisions confirmed on a third count panel.\"\"\"\n    from collections import deque\n    a, b, c, callable_fraction = count_panels(archive)\n    labels = np.array(initial_labels, copy=True)\n    chrom = np.asarray(archive['bin_chromosomes'])\n    windows = regions(chrom)\n    counts = dict(proposed=0, selected=0, confirmed=0)\n    if not windows or not np.any(labels >= 0):\n        return labels, counts\n    # Use discovery counts to estimate common offsets. Assessors only see the sealed\n    # memberships, interval locations, rates and independent confirmation molecules.\n    ref = np.asarray(archive['reference_mask'], bool)\n    background = a[ref] if ref.any() else a\n    background_mask = callable_fraction[ref] if ref.any() else callable_fraction\n    base = (background.sum(axis=0) + 1.) / np.maximum(background_mask.mean(axis=0), .05)\n    offset = callable_fraction * base\n    offset /= np.maximum(1., offset.sum(axis=1, keepdims=True))\n    ea, eb, ec = [offset * y.sum(axis=1, keepdims=True) for y in (a, b, c)]\n    pending = deque((np.flatnonzero(labels == k), None, 0) for k in np.unique(labels[labels >= 0]))\n    path = []\n    while pending:\n        rows, parent_move, depth = pending.popleft()\n        if len(rows) < 12 or depth >= 3:\n            continue\n        x, e = a[rows], ea[rows]\n        wx, we = summed(x, windows), summed(e, windows)\n        best, best_score = None, 0.\n        for proposal in starts(wx, we, windows, x, e, chrom):\n            move = fit_move(x, e, windows, wx, we, proposal)\n            if move is None:\n                continue\n            counts['proposed'] += 1\n            score, replicated = assess(move, b[rows], eb[rows])\n            if replicated and score > best_score:\n                best, best_score = move, score\n        if best is not None:\n            counts['selected'] += 1\n            ident = len(path)\n            path.append((parent_move, rows, best))\n            left = best[1]\n            pending.extend([(rows[left], ident, depth + 1), (rows[~left], ident, depth + 1)])\n    confirmed = set()\n    new_id = int(labels.max()) + 1\n    for ident, (parent_move, rows, move) in enumerate(path):\n        if parent_move is not None and parent_move not in confirmed:\n            continue\n        score, replicated = assess(move, c[rows], ec[rows])\n        if score > 0 and replicated:\n            labels[rows[move[1]]] = new_id\n            new_id += 1\n            counts['confirmed'] += 1\n            confirmed.add(ident)\n    return labels, counts\n\n\ndef _cross_section_choice(x, b, c, ea, eb, ec, chrom, section):\n    \"\"\"Find the split on one section. In the other, assign with A and score untouched C.\"\"\"\n    layout = regions(chrom)\n    if not layout or len(x) < 12:\n        return None\n    held = section\n    train = ~section\n    if min(train.sum(), held.sum()) < 12:\n        return None\n    tx, te = x[train], ea[train]\n    wx, we = summed(tx, layout), summed(te, layout)\n    best, selected_gain = None, 0.\n    for start in starts(wx, we, layout, tx, te, chrom):\n        proposal = fit_move(tx, te, layout, wx, we, start)\n        if proposal is None:\n            continue\n        score, signed = assess(proposal, b[train], eb[train])\n        if signed and score > selected_gain:\n            best, selected_gain = proposal, score\n    if best is None:\n        return None\n    spans, _, r1, r0, null = best\n    raw, ex = categories(x, ea, spans)\n    member = np.sum(raw * (log_probs(ex, r1) - log_probs(ex, r0)), axis=1) > 0.\n    if min(member[held].sum(), (~member[held]).sum()) < 4:\n        return None\n    move = spans, member[held], r1, r0, null\n    gain, signed = assess(move, c[held], ec[held])\n    return member, gain, signed\n\n\ndef transferable_partitions(archive, initial_labels, negative_draws=5):\n    \"\"\"One reciprocal section-supported split per starting group, with shuffled-order controls.\"\"\"\n    a, b, c, support = count_panels(archive)\n    chrom = np.asarray(archive['bin_chromosomes'])\n    section = np.asarray(archive['section_ids'])\n    sec_ids = np.unique(section)\n    labels = np.array(initial_labels, copy=True)\n    counts = dict(eligible=0, reciprocal=0, above_shuffled=0, confirmed=0)\n    if len(sec_ids) != 2 or not np.any(labels >= 0):\n        return labels, counts\n    ref = np.asarray(archive['reference_mask'], bool)\n    rr = np.flatnonzero(ref) if ref.any() else np.arange(len(a))\n    base = (a[rr].sum(axis=0) + 1.) / np.maximum(support[rr].mean(axis=0), .05)\n    offset = support * base\n    offset /= np.maximum(1., offset.sum(axis=1, keepdims=True))\n    ea, eb, ec = [offset * y.sum(axis=1, keepdims=True) for y in (a, b, c)]\n    rng = np.random.default_rng(314159)\n    perms = [np.arange(len(chrom))]\n    for _ in range(negative_draws):\n        perm = np.arange(len(chrom))\n        for chromosome in np.unique(chrom):\n            same = np.flatnonzero(chrom == chromosome)\n            perm[same] = rng.permutation(same)\n        perms.append(perm)\n    next_id = int(labels.max()) + 1\n    for k in np.unique(initial_labels[initial_labels >= 0]):\n        rows = np.flatnonzero(initial_labels == k)\n        half = section[rows] == sec_ids[0]\n        if min(half.sum(), (~half).sum()) < 12:\n            continue\n        counts['eligible'] += 1\n        scores, adopted = [], None\n        for n, perm in enumerate(perms):\n            args = [arr[np.ix_(rows, perm)] for arr in (a, b, c, ea, eb, ec)]\n            paired = [_cross_section_choice(*args, chrom, mask) for mask in (half, ~half)]\n            if any(result is None for result in paired):\n                scores.append(0.)\n                continue\n            (u, gu, su), (v, gv, sv) = paired\n            if np.mean(u == v) < .5:\n                v = ~v\n            # Require reproducible spot-level membership across both independent section starts.\n            agreement = np.mean(u == v)\n            chance = u.mean()*v.mean() + (1.-u.mean())*(1.-v.mean())\n            score = min(gu, gv) if su and sv and agreement > chance + .1 else 0.\n            scores.append(max(0., score))\n            if n == 0 and score > 0:\n                counts['reciprocal'] += 1\n                adopted = np.where(half, u, v)\n        if adopted is not None and scores[0] > max(scores[1:], default=0.):\n            counts['above_shuffled'] += 1\n            labels[rows[adopted]] = next_id\n            next_id += 1\n            counts['confirmed'] += 1\n    return labels, counts\n",
+  "feedback_sha256": "2a0f52d03917482fbafa18bcc6e82bdfb320a350dd1d5f62137b82991279de27",
+  "development_manifest_sha256": "439f053e8ca484675ddce707feb070a18f9791817bb1f1dd21f1fa8371914848",
+  "frozen_matcher_sha256": "2f3238fd83404c9cc23ed3ae7d81ff2d38f441485bc4a0062d355124b069a1da",
+  "supplied_cases": 24,
+  "counts": {
+    "single": {
+      "predicted": 24,
+      "true": 72,
+      "matched": 0
+    },
+    "parent": {
+      "predicted": 29,
+      "true": 72,
+      "matched": 10
+    },
+    "ward": {
+      "predicted": 29,
+      "true": 72,
+      "matched": 10
+    },
+    "local": {
+      "predicted": 200,
+      "true": 72,
+      "matched": 4
+    },
+    "transfer": {
+      "predicted": 35,
+      "true": 72,
+      "matched": 9
+    }
+  },
+  "methods": {
+    "transfer": "One additional split per parent group, selected on one section and applied to the other; independent molecule confirmation, two reciprocal starts, five fixed within-chromosome shuffles; abstentions are inherited.",
+    "single": "single label among parent-assigned tumor spots",
+    "ward": "parent groups, discovery RNA, Ward on eight-bin regions, silhouette selection with single-group fallback",
+    "local": "parent groups, multi-start within-group split, independent discovery, ranking and confirmation molecules; differential regions and pooled exposures; preserves abstentions and normal mask"
+  },
+  "cases": [
+    {
+      "case_id": "206003-empirical_nb-mixed-none-supplied",
+      "selection": {
+        "proposed": 54,
+        "selected": 5,
+        "confirmed": 5
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "125cb46691d44d8ef588236501c79681fb8cee26a0bcd9e399f0d5990311c045",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 6,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "206003-empirical_nb-mixed-ancestral-supplied",
+      "selection": {
+        "proposed": 64,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 1,
+        "confirmed": 1
+      },
+      "parent_prediction_sha256": "30492293e088d7828305fc1fa1f9e6658ed1b4ebe3b70addd068a2bf18e14f0b",
+      "scores": {
+        "transfer": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "206003-empirical_nb-mixed-branch_2-supplied",
+      "selection": {
+        "proposed": 67,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "21987e960459582568982acb930a8de8f5031c448640568650a9fdb40b27ca75",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 1
+        }
+      }
+    },
+    {
+      "case_id": "206003-empirical_nb-mixed-branch_3-supplied",
+      "selection": {
+        "proposed": 65,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 1,
+        "confirmed": 1
+      },
+      "parent_prediction_sha256": "bc6844b01f47830a1bf325b159b15c277dca7da66345717814089da05aeafec9",
+      "scores": {
+        "transfer": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "206003-empirical_resample-mixed-none-supplied",
+      "selection": {
+        "proposed": 100,
+        "selected": 10,
+        "confirmed": 10
+      },
+      "transfer": {
+        "eligible": 2,
+        "reciprocal": 2,
+        "above_shuffled": 1,
+        "confirmed": 1
+      },
+      "parent_prediction_sha256": "3da3a4fe38cd5797dfb45977cd8a156891ea6e0acb13280f840bedb8d03d4cb2",
+      "scores": {
+        "transfer": {
+          "predicted": 3,
+          "true": 3,
+          "matched": 1
+        },
+        "parent": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "local": {
+          "predicted": 12,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "206003-empirical_resample-mixed-ancestral-supplied",
+      "selection": {
+        "proposed": 74,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "7ffd7f77e55229d69e7d79327c0fe4daa38d532f0bff8e9f68b921d90f01f57d",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "206003-empirical_resample-mixed-branch_2-supplied",
+      "selection": {
+        "proposed": 74,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "6fd29ae672c25168edc0728474c2884be3565533da25fdb2e64570f77af9ce52",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 1
+        }
+      }
+    },
+    {
+      "case_id": "206003-empirical_resample-mixed-branch_3-supplied",
+      "selection": {
+        "proposed": 102,
+        "selected": 10,
+        "confirmed": 10
+      },
+      "transfer": {
+        "eligible": 2,
+        "reciprocal": 2,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "005fb19e2ed47b6dfb1f63193be7234dc7303df63535cd7ec2363e0826a4cb07",
+      "scores": {
+        "transfer": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "parent": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "local": {
+          "predicted": 12,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306007-empirical_nb-mixed-none-supplied",
+      "selection": {
+        "proposed": 67,
+        "selected": 7,
+        "confirmed": 6
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 1,
+        "confirmed": 1
+      },
+      "parent_prediction_sha256": "d13446cff190c4ed82e89010ae86d842ee2b00f7e05e572d670e16c7416b79af",
+      "scores": {
+        "transfer": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 7,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306007-empirical_nb-mixed-ancestral-supplied",
+      "selection": {
+        "proposed": 61,
+        "selected": 6,
+        "confirmed": 6
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 0,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "38fe768461b6cc7535d4808201b7a7bafc0192b18393202bd85632dcf39213b8",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 7,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306007-empirical_nb-mixed-branch_2-supplied",
+      "selection": {
+        "proposed": 74,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 1,
+        "confirmed": 1
+      },
+      "parent_prediction_sha256": "95053b35be15ebf9f6da036a67e8b21acbdeccb5956cb8d81753b3723ae37781",
+      "scores": {
+        "transfer": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306007-empirical_nb-mixed-branch_3-supplied",
+      "selection": {
+        "proposed": 87,
+        "selected": 9,
+        "confirmed": 9
+      },
+      "transfer": {
+        "eligible": 2,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "8988f970ebd02970ebdfd4b2f856c65190ce93069332cbc58312e1bdafde9fd6",
+      "scores": {
+        "transfer": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "parent": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "local": {
+          "predicted": 11,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306007-empirical_resample-mixed-none-supplied",
+      "selection": {
+        "proposed": 74,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "18dfa310595ca003304c1c9a27eeebadf444023cc44b21a7a12d1d7c065fa5e3",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306007-empirical_resample-mixed-ancestral-supplied",
+      "selection": {
+        "proposed": 72,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "960ea9b295ee3f331e52b23b1e5c962d8ce4904a3408a4bb5fe4daebb0a2fc80",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306007-empirical_resample-mixed-branch_2-supplied",
+      "selection": {
+        "proposed": 71,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "8a4d7ed8eab3d567cbaabd00e2b48d4217a635bce47de0dae95c75c1b4aa3a47",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306007-empirical_resample-mixed-branch_3-supplied",
+      "selection": {
+        "proposed": 73,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "a9e64b637fe2daa88a6c5d56320c0a69bb362d377f72db4cc9760c5a05bb2a33",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306108-empirical_nb-mixed-none-supplied",
+      "selection": {
+        "proposed": 87,
+        "selected": 9,
+        "confirmed": 9
+      },
+      "transfer": {
+        "eligible": 2,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "029a7fcdfb1cd9c6608970665d01c02a2a7ec566aa4500217314af4532b20462",
+      "scores": {
+        "transfer": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "parent": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "local": {
+          "predicted": 11,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306108-empirical_nb-mixed-ancestral-supplied",
+      "selection": {
+        "proposed": 66,
+        "selected": 6,
+        "confirmed": 6
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "1b55b11cb4f15b2d1ffa28120e2b3703118f0042c926dcf43cc7259b5e47d8e3",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 7,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306108-empirical_nb-mixed-branch_2-supplied",
+      "selection": {
+        "proposed": 79,
+        "selected": 8,
+        "confirmed": 8
+      },
+      "transfer": {
+        "eligible": 2,
+        "reciprocal": 1,
+        "above_shuffled": 1,
+        "confirmed": 1
+      },
+      "parent_prediction_sha256": "cfb6d77d3097d5dd99e98316b3a6be343b8f797aebe1557429ccc1db797d4325",
+      "scores": {
+        "transfer": {
+          "predicted": 3,
+          "true": 3,
+          "matched": 2
+        },
+        "parent": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 2,
+          "true": 3,
+          "matched": 2
+        },
+        "local": {
+          "predicted": 10,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306108-empirical_nb-mixed-branch_3-supplied",
+      "selection": {
+        "proposed": 65,
+        "selected": 6,
+        "confirmed": 6
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "b288bc4f2de30a1e1bbeea659cc7650417e4df1c2b9d86baa5716110a7dc04e7",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 7,
+          "true": 3,
+          "matched": 1
+        }
+      }
+    },
+    {
+      "case_id": "306108-empirical_resample-mixed-none-supplied",
+      "selection": {
+        "proposed": 71,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "ecd3c10d1b34d45121b420eced96af5578d13a8b1caa3b7fe6f16555fff35697",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 1
+        }
+      }
+    },
+    {
+      "case_id": "306108-empirical_resample-mixed-ancestral-supplied",
+      "selection": {
+        "proposed": 64,
+        "selected": 6,
+        "confirmed": 5
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "72cac878574fdaab33ae8a53e0607a515df3131dd89d4189821f0d95f10d2ec9",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 6,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306108-empirical_resample-mixed-branch_2-supplied",
+      "selection": {
+        "proposed": 68,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "db100b42132e24888bd2e066df7d2f09cfa6015c462522b8fd9f48a40fcac501",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    },
+    {
+      "case_id": "306108-empirical_resample-mixed-branch_3-supplied",
+      "selection": {
+        "proposed": 72,
+        "selected": 7,
+        "confirmed": 7
+      },
+      "transfer": {
+        "eligible": 1,
+        "reciprocal": 1,
+        "above_shuffled": 0,
+        "confirmed": 0
+      },
+      "parent_prediction_sha256": "e2f257e113ca038e762320af338142862a0cddf41943f03cc202b99364551497",
+      "scores": {
+        "transfer": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "parent": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "single": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "ward": {
+          "predicted": 1,
+          "true": 3,
+          "matched": 0
+        },
+        "local": {
+          "predicted": 8,
+          "true": 3,
+          "matched": 0
+        }
+      }
+    }
+  ],
+  "segment_refinement": {
+    "scope": "Retrospective, RNA-only development. A/B are descriptive case halves. Denovo regroup uses only its own CNA estimates, eligible spots with assayed RNA, excluding supplied references. This tests relative structure only. Membership only; no qualification or WGD claim.",
+    "development_counts": {
+      "supplied/A/parent": {
+        "matched": 6,
+        "predicted": 15,
+        "truth": 36
+      },
+      "supplied/A/denovo": {
+        "matched": 2,
+        "predicted": 18,
+        "truth": 36
+      },
+      "supplied/A/parent_refit": {
+        "matched": 13,
+        "predicted": 28,
+        "truth": 36
+      },
+      "supplied/A/denovo_regroup": {
+        "matched": 0,
+        "predicted": 22,
+        "truth": 36
+      },
+      "supplied/B/parent": {
+        "matched": 4,
+        "predicted": 14,
+        "truth": 36
+      },
+      "supplied/B/denovo": {
+        "matched": 3,
+        "predicted": 23,
+        "truth": 36
+      },
+      "supplied/B/parent_refit": {
+        "matched": 8,
+        "predicted": 24,
+        "truth": 36
+      },
+      "supplied/B/denovo_regroup": {
+        "matched": 0,
+        "predicted": 23,
+        "truth": 36
+      },
+      "inferred/A/parent": {
+        "matched": 6,
+        "predicted": 20,
+        "truth": 36
+      },
+      "inferred/A/denovo": {
+        "matched": 0,
+        "predicted": 10,
+        "truth": 36
+      },
+      "inferred/A/parent_refit": {
+        "matched": 6,
+        "predicted": 27,
+        "truth": 36
+      },
+      "inferred/A/denovo_regroup": {
+        "matched": 0,
+        "predicted": 19,
+        "truth": 36
+      },
+      "inferred/B/parent": {
+        "matched": 4,
+        "predicted": 19,
+        "truth": 36
+      },
+      "inferred/B/denovo": {
+        "matched": 0,
+        "predicted": 7,
+        "truth": 36
+      },
+      "inferred/B/parent_refit": {
+        "matched": 4,
+        "predicted": 25,
+        "truth": 36
+      },
+      "inferred/B/denovo_regroup": {
+        "matched": 0,
+        "predicted": 22,
+        "truth": 36
+      }
+    },
+    "source": "\"\"\"Refine eligible spot membership using an existing relative CNA readout and section-local, molecularly weighted neighbors.\"\"\"\nimport numpy as np\nfrom scipy.cluster.hierarchy import cut_tree, linkage\nfrom scipy.spatial.distance import cdist\nfrom sklearn.metrics import silhouette_score\n\ndef refine(a, relative, callable_mask, eligible):\n    # relative is the candidate's centered log-copy signal, in host bin order.\n    genome = a['bin_chromosomes']\n    good = np.isfinite(relative) & callable_mask\n    ids = np.flatnonzero(eligible & good.any(1))\n    labels = np.full(len(relative), -1, int)\n    if len(ids) == 0:\n        return labels\n    labels[ids] = 0\n    if len(ids) < 10:\n        return labels\n    breaks = np.r_[0,1+np.flatnonzero(genome[1:]!=genome[:-1]),len(genome)]\n    spans = [(i,min(i+4,right)) for left,right in zip(breaks[:-1],breaks[1:]) for i in range(left,right,4)]\n    y = np.where(good,relative,0)\n    vals = np.stack([y[ids,i:j].sum(1)/np.maximum(1,good[ids,i:j].sum(1)) for i,j in spans],1)\n    # The same clone may occur at distant positions. Spatial pooling is within section and cannot generate features.\n    vals -= np.median(vals,axis=0)\n    if np.max(np.abs(vals)) < 1e-9:\n        return labels\n    # Shrink isolated extreme bins; retain the amplitudes of reproducible focal events.\n    caps=np.maximum(np.quantile(np.abs(vals),.94,axis=0),1e-6)\n    vals=np.clip(vals,-caps,caps)\n    scale = np.maximum(np.quantile(np.abs(vals),.75,axis=0),np.quantile(caps,.60)*.3+1e-8)\n    vals /= np.sqrt(scale)\n    smooth = vals.copy()\n    for section in np.unique(a['section_ids'][ids]):\n        valid=a['spatial_valid_mask'][ids] & np.isfinite(a['coordinates'][ids]).all(1)\n        block=np.flatnonzero((a['section_ids'][ids]==section)&valid)\n        if len(block)<5:\n            continue\n        geo=cdist(a['coordinates'][ids[block]],a['coordinates'][ids[block]])\n        np.fill_diagonal(geo,np.inf)\n        near=np.argsort(geo,axis=1)[:,:min(6,len(block)-1)]\n        for j,neighbors in enumerate(near):\n            distance=np.mean((vals[block[neighbors]]-vals[block[j]])**2,axis=1)\n            weights=1/(np.median(distance)+distance+1e-8)\n            smooth[block[j]]=.55*vals[block[j]]+.45*np.average(vals[block[neighbors]],weights=weights,axis=0)\n    dist = cdist(smooth,smooth)\n    if dist.max()<1e-8: return labels\n    tree = linkage(smooth,method='ward')\n    merit = .12\n    for k in range(2,min(9,len(ids)//5)+1):\n        groups=cut_tree(tree,n_clusters=k).ravel()\n        if np.bincount(groups).min()<4: continue\n        # Require a multispot signed CNA contrast which survives independent subsets of spots.\n        stable = True\n        for g in np.unique(groups):\n            rows=np.flatnonzero(groups==g)\n            order=np.argsort(a['spot_ids'][ids[rows]])\n            left,right=rows[order[::2]],rows[order[1::2]]\n            background=vals[groups!=g].mean(0)\n            x1,x2=vals[left].mean(0)-background,vals[right].mean(0)-background\n            if x1@x2 <= .15*np.linalg.norm(x1)*np.linalg.norm(x2):\n                stable=False; break\n        if stable:\n            score=silhouette_score(dist,groups,metric='precomputed')-.012*(k-1)\n            if score>merit:\n                merit=score\n                labels[ids]=groups\n    return labels\n",
+    "source_sha256": "6f2d1ff2bf9a8cd6a7fd7013fe3efb7665e8b7ae51337e14a98f135d992b2b9d",
+    "v91_parent_round": 2,
+    "qualifying_evidence": false
+  }
+}

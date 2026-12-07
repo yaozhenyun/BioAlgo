@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-09-27",
+  "scope": "Paraphrases of inspected primary sources. Overview cards are not full reproductions. Transfer limits are project interpretations. No patient arrays or DNA labels.",
+  "cards": [
+    {
+      "id": "copykat-method",
+      "kind": "cna_method",
+      "name": "CopyKAT",
+      "url": "https://www.nature.com/articles/s41587-020-00795-2",
+      "locator": "Abstract; separately pinned official implementation excerpts",
+      "inspected_scope": "Primary abstract and official code excerpts",
+      "mechanism": "Pinned CNA.MCMC.R takes per-gene medians within supplied cell clusters and exponentiates the transformed profiles. Adjacent windows are compared using Poisson-gamma MCMC samples and a KS statistic; discovered breakpoints are united across clusters. Each individual cell is then estimated on the shared partition and segment estimates are returned as logarithms. The structural ideas are cluster-level aggregation, shared boundary discovery and separate cell-level estimation, rather than independent per-cell smoothing or an output-only threshold.",
+      "inputs": "Expression counts and genomic annotation; baseline estimation is part of the method.",
+      "transfer_limits": "Inspected implementation does not prove that exponentiated transformed values are literal Poisson counts. Check observation support before transferring likelihoods. Clusters cannot come from private truth. Account for rare clones, boundary dilution, masks, chromosome edges and output calibration. Frozen CopyKAT remains the comparator; an adaptation is not its reproduction."
+    },
+    {
+      "id": "infercnv-method",
+      "kind": "cna_method",
+      "name": "inferCNV",
+      "url": "https://github.com/broadinstitute/infercnv/wiki/Running-InferCNV",
+      "locator": "InferCNV step-by-step exploratory execution",
+      "inspected_scope": "Author workflow documentation",
+      "mechanism": "Depth normalization and log transformation precede reference centering and chromosome-ordered smoothing. Denoising and HMM CNA prediction are optional stages.",
+      "inputs": "Counts, reference annotations and genomic gene ordering.",
+      "transfer_limits": "Centering, smoothing and segmentation have different purposes. Preserve masks, chromosome boundaries and output units; an HMM label is not a calibrated continuous score."
+    },
+    {
+      "id": "spacna-method",
+      "kind": "cna_method",
+      "name": "SpaCNA",
+      "url": "https://www.nature.com/articles/s41467-026-72284-0",
+      "locator": "Primary full-text Methods: Spot-wise smoothing; Normalization and segmentation. Cached spacna-fulltext.xml; DOI 10.1038/s41467-026-72284-0.",
+      "inspected_scope": "Full-text expression smoothing and normalization/segmentation sections; spatial/state pipeline overview.",
+      "mechanism": "After prevalence filtering and CPM normalization, each spot uses a first-order dynamic linear model on chromosome-ordered log(E_ij+1): observation equals latent theta_ij plus Gaussian noise; theta_ij equals theta_(i-1,j) plus Gaussian process noise. Published observation variance is 0.1 and process variance 0.001; the smoothed estimate is transformed back by exp(theta)-1. Later morphology-aware neighbor averaging enhances expression. Fixed genomic bins are normalized against a non-tumor baseline and jointly segmented by BIC-seq; an HMRF performs spatial state inference. Smoothing, shared breakpoints and spatial inference address different subproblems.",
+      "inputs": "Expression, gene positions, coordinates, histology and non-tumor baseline information.",
+      "transfer_limits": "Only expression/genomic components are available. Published variances and filters are source settings, not recommended constants or permission to change benchmark coverage. Define chromosome resets, masks, units and output conversion in an adaptation. The paper selects normal spots using clustering and tumor-marker knowledge; this project supplies reference_mask. No images, spatial graph or manual tumor labels may be invented."
+    },
+    {
+      "id": "starch-method",
+      "kind": "cna_method",
+      "name": "STARCH",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9876615/",
+      "locator": "Indexed primary method description; author README https://github.com/raphael-group/STARCH",
+      "inspected_scope": "Indexed primary description and author input/output documentation; full PMC page unavailable",
+      "mechanism": "A genomic HMM and spatial HMRF model copy-number dependence and clone assignments. Outputs include clone-level profiles and spot clone labels.",
+      "inputs": "Expression, gene positions, spot positions and specified cluster count.",
+      "transfer_limits": "Spatial inputs are excluded. Expression-supported grouping would be an adaptation, not reproduction; clone number cannot be imported as known truth."
+    },
+    {
+      "id": "honeybadger-method",
+      "kind": "cna_method",
+      "name": "HoneyBADGER",
+      "url": "https://github.com/JEFworks-Lab/HoneyBADGER",
+      "locator": "Author description; indexed primary methods https://pmc.ncbi.nlm.nih.gov/articles/PMC6071640/",
+      "inspected_scope": "Author overview and indexed primary methods",
+      "mechanism": "Combines HMM region discovery, hierarchical Bayesian event probabilities and recursive subclone analysis using allele and expression information.",
+      "inputs": "Single-cell expression and allele observations for allelic analysis.",
+      "transfer_limits": "Allele-dependent LOH inference is unavailable. Region-level pooling or uncertainty modeling requires an explicit expression-only likelihood and protection against transcriptional confounding."
+    },
+    {
+      "id": "numbat-method",
+      "kind": "cna_method",
+      "name": "Numbat",
+      "url": "https://www.nature.com/articles/s41587-022-01468-y",
+      "locator": "Indexed abstract and Figure 2 description; https://github.com/kharchenkolab/numbat",
+      "inspected_scope": "Primary overview and author repository; full derivation not inspected",
+      "mechanism": "Jointly evaluates expression, allele fractions and population-phased haplotype information for copy-number inference.",
+      "inputs": "Expression, allele observations and haplotype information for the full method.",
+      "transfer_limits": "Current inputs lack allele/phase evidence. Any adapted latent model must identify its available likelihood terms; no unsupported haplotype-specific CNA, LOH or absolute WGD claims."
+    },
+    {
+      "id": "xclone-method",
+      "kind": "cna_method",
+      "name": "XClone",
+      "url": "https://github.com/single-cell-genetics/XClone/tree/00147c15f339c1ed44c2340216c94ddc1a97fcdb/xclone/model",
+      "locator": "Author code 00147c15f339c1ed44c2340216c94ddc1a97fcdb: HMM_NB.py:232-291; _RDR_CNVratio.py:344-529,604-724; xclone_rdr_wrap.py:236-317. Apache-2.0 retained.",
+      "inspected_scope": "Actual expression emission and optimization functions, selected wrapper blocks. Full allele pipeline and all normalization dependencies not audited.",
+      "mechanism": "In calculate_Xemm_probTry, observations are counts y_ig from Xdata.X. For cell i, gene g, state k, mu_igk = expected_ig * r_gk; var_igk = mu_igk + alpha_g * mu_igk^2. The function evaluates a negative-binomial log PMF, normalizes over states, optionally clips and smooths log probabilities through normalized cell-neighbor weights. CNV_optimazation alternates state-ratio fitting, renewed emissions and HMM smoothing across chromosome arms. fit_CNV_ratio groups genes by reference expression, fits weighted NB GLMs on sampled cells with exposure equal to reference expression times library ratio, and maps group/state ratios back to genes. The inspected wrapper estimates dispersion from reference cell types. Exposure, noise, state estimation, genomic transitions and cross-cell sharing are separate modules.",
+      "inputs": "Expression and genomic annotation; allele counts for full allele-specific analysis.",
+      "transfer_limits": "Expression-only adaptation is possible with BAF addition off. expected_ig is a prepared exposure whose upstream construction still needs specification. Masks, deterministic sampling/ties, zero exposure, filtering, continuous log-relative output and bounded memory require explicit adaptation. Do not copy helpers accepting ground truth. State labels or normalized emissions are not automatically calibrated continuous output. Excerpts do not establish convergence or performance."
+    },
+    {
+      "id": "calicost-method",
+      "kind": "cna_method",
+      "name": "CalicoST",
+      "url": "https://www.nature.com/articles/s41592-024-02438-9",
+      "locator": "Indexed overview; https://github.com/raphael-group/CalicoST",
+      "inspected_scope": "Indexed primary overview and author documentation",
+      "mechanism": "Couples genomic HMM and spatial HMRF models for allele-specific copy-number and clone inference using binned expression and phased allele counts.",
+      "inputs": "Expression, allele information and spatial locations.",
+      "transfer_limits": "No spatial or allele observations are approved here. A shared latent-group model would need expression-only justification, not claims of allele-specific integer copies or phylogeography."
+    },
+    {
+      "id": "era-agent",
+      "kind": "research_agent",
+      "name": "ERA",
+      "url": "https://www.nature.com/articles/s41586-026-10658-6",
+      "locator": "Methods: search strategy and recombination; https://github.com/google-research/era",
+      "inspected_scope": "Primary methods and reference repository overview",
+      "mechanism": "Combines external research guidance, measured code candidates, branching search and conceptual recombination. Exploration and exploitation retain alternatives to a single mutation chain.",
+      "inputs": "Scorable task, implementation context, external method guidance and feedback.",
+      "transfer_limits": "Borrowing principles is not reproducing ERA or its results. Five rounds are far fewer than its searches. Combinations need compatible assumptions and measured ablations."
+    },
+    {
+      "id": "aide-agent",
+      "kind": "research_agent",
+      "name": "AIDE",
+      "url": "https://arxiv.org/html/2502.13138v1",
+      "locator": "Sections 3.1-3.2",
+      "inspected_scope": "Primary methodology",
+      "mechanism": "Stores independently evaluated programs in a solution tree, separates drafting/debugging/improving, and summarizes relevant evidence instead of accumulating all logs.",
+      "inputs": "Task, programs, measured feedback and compact input metadata.",
+      "transfer_limits": "Repair is not statistical improvement. A coherent estimator replacement can be one experiment, rather than only a scalar tweak. Summaries must retain access to complete measurements."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "methods": [
+    "RNAWindow1",
+    "RNAWindow9"
+  ],
+  "comparison_protocol": {
+    "scope": "Frozen P6 engineering outputs; no evaluator-created calls. Capability audit, not successful event-recovery evaluation.",
+    "source_result_sha256": "fe7325f03e7a2a8b117e908936424affa0fe102aba8c6f14c711130450e34b20",
+    "truth_inventory_sha256": "1a746966ebf2c80f0d03df69c0d7bb8061b1e9663bf2e6b67b7b8c1fa4bb1fd8"
+  },
+  "datasets": [
+    {
+      "dataset_id": "P6_vis_rep1_full",
+      "unavailable_reason": "Both frozen engineering candidates explicitly lack called CNA segments; native bin sensitivity cannot substitute for event recovery."
+    }
+  ]
+}

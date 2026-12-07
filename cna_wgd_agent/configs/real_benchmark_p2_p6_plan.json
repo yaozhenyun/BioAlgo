@@ -1,0 +1,16 @@
+{
+  "aggregation": "equal_section_mean_on_frozen_common_bins_v1",
+  "required_patients": ["P2", "P6"],
+  "protocol": "configs/real_benchmark_p2_p6_inputs.json",
+  "scope": "Two patient-level public benchmark gates. P2 three sections remain one patient and use provisional low-purity bulk FACETS. P6 preserves the historical CopyKAT fixed domain. All eligible retained tissue is frozen before candidate evaluation; no prediction-derived tumor selection. No independent validation, spot DNA, absolute copy, clone or WGD accuracy claims.",
+  "patients": [
+    {"id": "P2", "scientific_status": "provisional_low_purity_not_accepted_ground_truth", "formal_ground_truth_accepted": false, "scope": "Exploratory patient-level bulk RNA/DNA concordance with provisional FACETS. Equal mean of three section profiles on common baseline bins; all CopyKAT-retained tissue spots. Low purity 0.2755, many TCN=0 segments, no independently annotated tumor region or spot DNA."},
+    {"id": "P6", "scientific_status": "public_matched_bulk_total_copy_reference", "formal_ground_truth_accepted": true, "scope": "Public patient-level matched bulk DNA concordance on the unchanged historical P6 CopyKAT domain; not spot DNA, absolute copy or WGD truth."}
+  ],
+  "sections": [
+    {"id": "P2_ST_rep1", "patient_id": "P2", "observation": "data/st_cnabench/observations/P2_ST_rep1_full/manifest.json", "truth": "data/st_cnabench/truth/P2_facets/P2_ST_rep1_full.truth.json", "source_run": "runs/copykat-p2-20261007-a4/rep1", "scope": "Provisional P2 patient bulk concordance across all retained tissue; no tumor-only or spot-DNA claim."},
+    {"id": "P2_ST_rep2", "patient_id": "P2", "observation": "data/st_cnabench/observations/P2_ST_rep2_full/manifest.json", "truth": "data/st_cnabench/truth/P2_facets/P2_ST_rep2_full.truth.json", "source_run": "runs/copykat-p2-20261007-a4/rep2", "scope": "Provisional P2 patient bulk concordance across all retained tissue; no tumor-only or spot-DNA claim."},
+    {"id": "P2_ST_rep3", "patient_id": "P2", "observation": "data/st_cnabench/observations/P2_ST_rep3_full/manifest.json", "truth": "data/st_cnabench/truth/P2_facets/P2_ST_rep3_full.truth.json", "source_run": "runs/copykat-p2-20261007-a4/rep3", "scope": "Provisional P2 patient bulk concordance across all retained tissue; no tumor-only or spot-DNA claim."},
+    {"id": "P6_vis_rep1", "patient_id": "P6", "observation": "data/st_cnabench/observations/P6_vis_rep1_full/manifest.json", "domain": "baselines/copykat/p6/domain/manifest.json"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "bioalgo-studio",
+  "productName": "BioAlgo Studio",
+  "version": "3.0.0",
+  "main": "src/main.cjs",
+  "private": true,
+  "description": "Desktop workspace for server-side BioAlgo research",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/bridge.test.cjs tests/control-bridge.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.0.0"
+  }
+}

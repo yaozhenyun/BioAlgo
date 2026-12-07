@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "methods": [
+    "RNAWindow1",
+    "RNAWindow9"
+  ],
+  "comparison_protocol": {
+    "scope": "Retrospective audit of frozen engineering runs; single-run resource measurements, not robust performance superiority or new algorithm validation. Usability was not reviewed. All four technologies belong to the same source study.",
+    "source_result_sha256": "f78008104fc9f90c990f5a226d46aeef0ccdb75ddc8cd3ffe757ce6c231982fa",
+    "candidate_panel_sha256": "def4861f74c841fd7685876fb3b504a3a31a2e25962b250ce012065bf65e174a",
+    "storage": "NTFS compressed output; timings include candidate input verification and serialization"
+  },
+  "groups": [
+    {
+      "id": "spatch-32um-practicality",
+      "metrics": [
+        {
+          "task": "computational_efficiency",
+          "metric": "runtime_sec"
+        },
+        {
+          "task": "computational_efficiency",
+          "metric": "peak_rss_kib"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset_id": "SPATCH_COAD_QC100_3YUkMGpF6kp_32um",
+          "study_id": "SPATCH_COAD",
+          "reports": {
+            "computational_efficiency": {
+              "path": "/mnt/d/BioAlgo/benchmark_storage_20260924/spatch-32um-four-platforms/SPATCH_COAD_QC100_3YUkMGpF6kp_32um/suite/computational-efficiency/result.json",
+              "sha256": "a13c05980d3bf4b2bde80fe583d54340a3aa9b84693692c8871220933a205385"
+            }
+          }
+        },
+        {
+          "dataset_id": "SPATCH_COAD_QC100_Pdrp2CtWvxT_32um",
+          "study_id": "SPATCH_COAD",
+          "reports": {
+            "computational_efficiency": {
+              "path": "/mnt/d/BioAlgo/benchmark_storage_20260924/spatch-32um-four-platforms/SPATCH_COAD_QC100_Pdrp2CtWvxT_32um/suite/computational-efficiency/result.json",
+              "sha256": "0f7c3497b16aadbd13ca8a9eafa5ac9f806b02bdc058632e601fac58a64cc0af"
+            }
+          }
+        },
+        {
+          "dataset_id": "SPATCH_COAD_QC100_YTVzKjBmESy_32um",
+          "study_id": "SPATCH_COAD",
+          "reports": {
+            "computational_efficiency": {
+              "path": "/mnt/d/BioAlgo/benchmark_storage_20260924/spatch-32um-four-platforms/SPATCH_COAD_QC100_YTVzKjBmESy_32um/suite/computational-efficiency/result.json",
+              "sha256": "d963e55d0d2e9d1e0d2d9e85f57f827815fbb24edb0b55b24b27af3539201fa6"
+            }
+          }
+        },
+        {
+          "dataset_id": "SPATCH_COAD_QC100_h3tacUixPxw_32um",
+          "study_id": "SPATCH_COAD",
+          "reports": {
+            "computational_efficiency": {
+              "path": "/mnt/d/BioAlgo/benchmark_storage_20260924/spatch-32um-four-platforms/SPATCH_COAD_QC100_h3tacUixPxw_32um/suite/computational-efficiency/result.json",
+              "sha256": "56284c8d80dcdc60b76a2d593d098b43f504decfffa95b0d615728fa7fb6c442"
+            }
+          }
+        }
+      ],
+      "usability": {
+        "unavailable_reason": "No rubric-based usability review has been performed for these exact frozen engineering configurations. Published caller scores are not transferable."
+      }
+    }
+  ]
+}

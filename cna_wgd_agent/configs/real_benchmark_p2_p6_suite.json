@@ -1,0 +1,77 @@
+{
+  "aggregation": "equal_section_mean_on_frozen_common_bins_v1",
+  "required_patients": [
+    "P2",
+    "P6"
+  ],
+  "scope": "Two patient-level public benchmark gates. P2 three sections remain one patient and use provisional low-purity bulk FACETS. P6 preserves the historical CopyKAT fixed domain. All eligible retained tissue is frozen before candidate evaluation; no prediction-derived tumor selection. No independent validation, spot DNA, absolute copy, clone or WGD accuracy claims.",
+  "protocol": "configs/real_benchmark_p2_p6_inputs.json",
+  "kind": "frozen_copykat_real_suite_v1",
+  "sections": [
+    {
+      "id": "P2_ST_rep1",
+      "dataset_id": "P2_ST_rep1_full",
+      "patient_id": "P2",
+      "observation": "data/st_cnabench/observations/P2_ST_rep1_full/manifest.json",
+      "observation_sha256": "eea91a08d924e1e19c91af80bf87eb105029547f055a597a368ca969add4a917",
+      "domain": "baselines/copykat/p2_p6-v1/sections/P2_ST_rep1/domain/manifest.json",
+      "domain_sha256": "7ee369cce34b57a618d44bc24b0c80bbf9e4161ab7a943da3057dbc6fea31183"
+    },
+    {
+      "id": "P2_ST_rep2",
+      "dataset_id": "P2_ST_rep2_full",
+      "patient_id": "P2",
+      "observation": "data/st_cnabench/observations/P2_ST_rep2_full/manifest.json",
+      "observation_sha256": "7dcff7906e67ae812d6120b2e8a56e8aa3db2e0bee879e5f7c83a31ab44fdbca",
+      "domain": "baselines/copykat/p2_p6-v1/sections/P2_ST_rep2/domain/manifest.json",
+      "domain_sha256": "55e90419ca70c2710e6017c3d88ef45e0790a939ec11b8ec381a7da44bbc5ec6"
+    },
+    {
+      "id": "P2_ST_rep3",
+      "dataset_id": "P2_ST_rep3_full",
+      "patient_id": "P2",
+      "observation": "data/st_cnabench/observations/P2_ST_rep3_full/manifest.json",
+      "observation_sha256": "9b04a38212ccb9b703d7f3e6239722b9946ae9af3477838db08e629978d87874",
+      "domain": "baselines/copykat/p2_p6-v1/sections/P2_ST_rep3/domain/manifest.json",
+      "domain_sha256": "f327883fdea928d35644fd0c3759a66e2eefb79d810fd833fa57e5a3b3bbf4a0"
+    },
+    {
+      "id": "P6_vis_rep1",
+      "dataset_id": "P6_vis_rep1_full",
+      "patient_id": "P6",
+      "observation": "data/st_cnabench/observations/P6_vis_rep1_full/manifest.json",
+      "observation_sha256": "32d264cfccf54c52007ffd44baadcfe5ae9e460f6c0fc33698b6d592d047a1ec",
+      "domain": "baselines/copykat/p6/domain/manifest.json",
+      "domain_sha256": "4794bd24a2a75056440f17ab4fb5a0c923640d6f5ad0a1125453acc5ac68004c"
+    }
+  ],
+  "patients": [
+    {
+      "id": "P2",
+      "scientific_status": "provisional_low_purity_not_accepted_ground_truth",
+      "formal_ground_truth_accepted": false,
+      "scope": "Exploratory patient-level bulk RNA/DNA concordance with provisional FACETS. Equal mean of three section profiles on common baseline bins; all CopyKAT-retained tissue spots. Low purity 0.2755, many TCN=0 segments, no independently annotated tumor region or spot DNA.",
+      "sections": [
+        "P2_ST_rep1",
+        "P2_ST_rep2",
+        "P2_ST_rep3"
+      ],
+      "frozen_manifest": "baselines/copykat/p2_p6-v1/patients/P2/manifest.json",
+      "frozen_manifest_sha256": "93dcb7067cd7bdb407dba63c3d0b0a0837c4b76b7f7431b3c3581c921add9404"
+    },
+    {
+      "id": "P6",
+      "scientific_status": "public_matched_bulk_total_copy_reference",
+      "formal_ground_truth_accepted": true,
+      "scope": "Public patient-level matched bulk DNA concordance on the unchanged historical P6 CopyKAT domain; not spot DNA, absolute copy or WGD truth.",
+      "sections": [
+        "P6_vis_rep1"
+      ],
+      "frozen_manifest": "baselines/copykat/p2_p6-v1/patients/P6/manifest.json",
+      "frozen_manifest_sha256": "53fda409b78e85bfd6c717136c4ad383b4cbac14ec075a3554faea833aee3799"
+    }
+  ],
+  "plan_sha256": "606538e1448b72995b461eee1d16809265e17d1927eadedcbe6286c573786312",
+  "inference_reruns": 0,
+  "protocol_sha256": "7cb96a834ba314bdb81e033da96fabd21b15af82188149b55818d9a81503f4c0"
+}

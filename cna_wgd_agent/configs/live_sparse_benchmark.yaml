@@ -1,0 +1,33 @@
+# Explicit CSR development route. Public data; no unseen-validation claim.
+name: live-sparse-benchmark
+mode: live
+worker_backend: auto
+execution_backend: container
+allow_local_execution: false
+environment_id: candidate-numpy
+candidate_io_contract: bioalgo_csr_v1
+# Frozen before model calls; references never enter developer workspaces.
+real_benchmark_protocol: configs/real_benchmark_spatch_qc100.json
+provider:
+  streaming: true
+  socket_timeout_seconds: 120
+  generation_timeout_seconds: 300
+  max_retries: 2
+  retry_http_statuses: [502, 503, 504]
+  retry_stream_disconnects: true
+  reasoning_effort: low
+  max_output_tokens: 8192
+seeds: [137, 281, 419]
+scenarios: [no_cna, cna, wgd, low_depth, mixed, transcriptional]
+budgets:
+  max_active_tasks: 8
+  max_concurrent_workers: 2
+  max_model_requests: null
+  max_repair_attempts: 2
+  max_replanning_rounds: 1
+  wall_seconds: 120
+harness:
+  evidence_context: true
+  artifact_completion: true
+  replanning: true
+study_status: provisional_engineering

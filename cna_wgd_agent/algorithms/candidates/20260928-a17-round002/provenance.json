@@ -1,0 +1,7 @@
+{
+  "source": "runs/autonomous-copykat-bounded-20260928-a17/stages/round-002-develop-submission-0/attempt-000/workers/session_9b37ffb75b974a088d7fb14a78206acf",
+  "code_sha256": "cc81e2174a278d9818934ffce2de293e8b93d1f3e8318c9eee6fa8f9b2372d7d",
+  "origin": "runtime_api_generated",
+  "qualification": "not_qualified_against_CopyKAT",
+  "note": "Path is provenance only; runtime uses the adjacent candidate.py. No claim of superiority."
+}
